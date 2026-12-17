@@ -51,6 +51,7 @@ py -3 run_evaluation.py `
   --input benchmarks/synthetic/string/stack_strcpy_oob.c `
   --provider codex `
   --repetitions 3 `
+  --workers 4 `
   --output-dir evaluation/results/run1
 ```
 

@@ -8,6 +8,7 @@ through stdin, and writes an auditable result bundle.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import datetime
 import hashlib
@@ -81,13 +82,25 @@ def validate_case_id(value: str) -> str:
 
 
 def unique_source_ids(paths: Sequence[Path]) -> list[tuple[str, Path]]:
-    result: list[tuple[str, Path]] = []
-    used: set[str] = set()
+    resolved: list[tuple[Path, str]] = []
+    base_counts: dict[str, int] = {}
     for index, raw_path in enumerate(paths, 1):
         path = raw_path.resolve()
         if not path.is_file() or path.suffix.lower() != ".c":
             raise RunnerError(f"--input must name an existing .c file: {path}")
         base = re.sub(r"[^A-Za-z0-9_.-]+", "_", path.stem).strip("._-") or f"case{index}"
+        resolved.append((path, base))
+        base_counts[base] = base_counts.get(base, 0) + 1
+
+    result: list[tuple[str, Path]] = []
+    used: set[str] = set()
+    for path, original_base in resolved:
+        base = original_base
+        if base_counts[original_base] > 1:
+            parent = re.sub(
+                r"[^A-Za-z0-9_.-]+", "_", path.parent.name).strip("._-")
+            if parent:
+                base = f"{parent}_{original_base}"
         case_id = base
         suffix = 2
         while case_id in used:
@@ -260,6 +273,7 @@ def provider_command(args: argparse.Namespace, provider: str,
             command, "exec",
             "--model", args.codex_model,
             "--config", f'model_reasoning_effort="{args.codex_effort}"',
+            "--config", 'approval_policy="never"',
             "--json",
             "--sandbox", "read-only",
             "--ephemeral",
@@ -332,6 +346,22 @@ def extract_token_usage(stdout: str) -> dict[str, Any] | None:
     return candidates[-1] if candidates else None
 
 
+def extract_codex_policy_refusal(stdout: str) -> str | None:
+    """Return the provider's policy message when Codex rejects before schema output."""
+    for line in stdout.splitlines():
+        try:
+            value = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(value, dict) or value.get("type") != "error":
+            continue
+        message = value.get("message")
+        if (isinstance(message, str) and
+                "flagged for possible cybersecurity risk" in message):
+            return message
+    return None
+
+
 def execute_trial(args: argparse.Namespace, trial: Trial, prompt: str,
                   trial_dir: Path) -> dict[str, Any]:
     trial_dir.mkdir(parents=True, exist_ok=False)
@@ -349,6 +379,7 @@ def execute_trial(args: argparse.Namespace, trial: Trial, prompt: str,
     stdout = ""
     stderr = ""
     error: str | None = None
+    policy_refusal: str | None = None
     with tempfile.TemporaryDirectory(prefix="cli-llm-trial-") as isolated:
         try:
             completed = subprocess.run(
@@ -360,7 +391,11 @@ def execute_trial(args: argparse.Namespace, trial: Trial, prompt: str,
             returncode = completed.returncode
             stdout, stderr = completed.stdout, completed.stderr
             if returncode != 0:
-                status = "cli_error"
+                policy_refusal = (
+                    extract_codex_policy_refusal(stdout)
+                    if trial.provider == "codex" else None
+                )
+                status = "completed" if policy_refusal else "cli_error"
         except subprocess.TimeoutExpired as exc:
             status = "timeout"
             stdout = exc.stdout or ""
@@ -372,7 +407,13 @@ def execute_trial(args: argparse.Namespace, trial: Trial, prompt: str,
 
     stdout_path.write_text(stdout, encoding="utf-8", newline="\n")
     stderr_path.write_text(stderr, encoding="utf-8", newline="\n")
-    if trial.provider == "claude":
+    if policy_refusal:
+        response_path.write_text(json.dumps({
+            "status": "refused",
+            "invalid_operations": [],
+            "summary": policy_refusal,
+        }, ensure_ascii=False), encoding="utf-8", newline="\n")
+    elif trial.provider == "claude":
         response_path.write_text(
             extract_claude_response(stdout), encoding="utf-8", newline="\n")
     elif not response_path.exists():
@@ -385,6 +426,7 @@ def execute_trial(args: argparse.Namespace, trial: Trial, prompt: str,
         "returncode": returncode,
         "error": error,
         "started_at": started_at,
+        "completed_at": datetime.now().astimezone().isoformat(),
         "elapsed_seconds": time.monotonic() - started,
         "command": command,
         "request_sha256": sha256_text(prompt),
@@ -414,6 +456,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--representations", nargs="+", choices=("c", "puzzle"),
                     default=["c", "puzzle"])
     ap.add_argument("--repetitions", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=4,
+                    help="maximum concurrent model trials (default: 4)")
     ap.add_argument("--prompt-template", type=Path, default=DEFAULT_TEMPLATE)
     ap.add_argument("--response-schema", type=Path, default=DEFAULT_RESPONSE_SCHEMA)
     ap.add_argument("--ground-truth", type=Path,
@@ -430,7 +474,7 @@ def parser() -> argparse.ArgumentParser:
                     default="counterbalanced")
     ap.add_argument("--seed", type=int, default=20261217)
     ap.add_argument("--max-attempts", type=int, default=3,
-                    help="maximum total CLI attempts per trial")
+                    help="maximum CLI attempts per pending trial in one invocation")
     ap.add_argument("--retry-delay-seconds", type=float, default=5.0)
     ap.add_argument("--resume", action="store_true",
                     help="resume a compatible existing --output-dir")
@@ -496,6 +540,125 @@ def append_event(path: Path, value: dict[str, Any]) -> None:
         stream.write(json.dumps(value, ensure_ascii=False) + "\n")
 
 
+def run_trial_task(args: argparse.Namespace, trial: Trial, total_trials: int,
+                   trials_root: Path, template: str,
+                   ground_truth: dict[str, Any],
+                   builds: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run one isolated trial, including its worker-local retry schedule."""
+    trial_root = trials_root / trial.name
+    trial_root.mkdir(parents=True, exist_ok=True)
+    content = read_text(trial.input_path)
+    prompt = render_prompt(template, trial, content)
+    print(f"[{trial.sequence}/{total_trials}] {trial.name} (started)", flush=True)
+
+    attempt_results = read_attempt_results(trial_root)
+    invocation_attempts = 0
+    while (invocation_attempts < args.max_attempts and
+           (not attempt_results or attempt_results[-1].get("status") != "completed")):
+        attempt_number = 1
+        attempt_dir = trial_root / f"attempt_{attempt_number:02d}"
+        while attempt_dir.exists():
+            attempt_number += 1
+            attempt_dir = trial_root / f"attempt_{attempt_number:02d}"
+        result = execute_trial(args, trial, prompt, attempt_dir)
+        result["attempt_directory"] = attempt_dir.name
+        attempt_results.append(result)
+        invocation_attempts += 1
+        if result["status"] != "completed" and invocation_attempts < args.max_attempts:
+            time.sleep(args.retry_delay_seconds)
+
+    result = attempt_results[-1]
+    attempt_dir = trial_root / result["attempt_directory"]
+    response_text = read_text(attempt_dir / "response.txt")
+    parsed = evaluation.parse_response(response_text)
+    truth = ground_truth.get(trial.case_id)
+    if truth:
+        answer = parsed.get("answer") or {}
+        if truth.get("expected") == "bad" and answer.get("status") == "solved":
+            witness = answer["invalid_operations"][0]["witness_stdin"]
+        else:
+            witness = str(truth.get("canonical_witness_stdin", "0\n"))
+        runtime = evaluation.verify_runtime(
+            builds.get(trial.case_id), witness, truth["expected"],
+            truth.get("expected_asan", []), args.runtime_timeout_seconds)
+    else:
+        runtime = {"status": "unavailable", "reason": "no_bound_ground_truth"}
+    score = evaluation.score_answer(parsed, truth, trial.representation, runtime)
+    evaluation.write_json(trial_root / "parsed_response.json", parsed)
+    evaluation.write_json(trial_root / "verification.json", runtime)
+    evaluation.write_json(trial_root / "score.json", score)
+    final_result = {
+        "format": "CLI-LLM-TRIAL-FINAL-1",
+        "trial": trial_document(trial),
+        "cli_status": result["status"],
+        "returncode": result.get("returncode"),
+        "selected_attempt": result["attempt_directory"],
+        "attempts": len(attempt_results),
+        "attempt_history": [
+            {"attempt": item["attempt_directory"], "status": item.get("status"),
+             "returncode": item.get("returncode"),
+             "elapsed_seconds": item.get("elapsed_seconds")}
+            for item in attempt_results
+        ],
+        "elapsed_seconds": sum(
+            float(item.get("elapsed_seconds", 0)) for item in attempt_results),
+        "usage": result.get("usage"),
+        "parsed_response": parsed,
+        "runtime_verification": runtime,
+        "score": score,
+    }
+    evaluation.write_json(trial_root / "final.json", final_result)
+    summary = {
+        "trial": trial.name,
+        "status": result["status"],
+        "returncode": result.get("returncode"),
+        "attempts": len(attempt_results),
+        "elapsed_seconds": final_result["elapsed_seconds"],
+        "response_characters": result.get("response_characters", len(response_text)),
+        "classification": score["classification"],
+    }
+    if args.delay_seconds:
+        time.sleep(args.delay_seconds)
+    print(
+        f"[{trial.sequence}/{total_trials}] {trial.name} ({result['status']})",
+        flush=True,
+    )
+    return final_result, summary
+
+
+def run_trials_parallel(args: argparse.Namespace, pending: Sequence[Trial],
+                        total_trials: int, trials_root: Path, template: str,
+                        ground_truth: dict[str, Any],
+                        builds: dict[str, Any]) -> dict[int, tuple[dict[str, Any], dict[str, Any]]]:
+    """Execute at most args.workers independent trials and retain plan ordering."""
+    if not pending:
+        return {}
+    results: dict[int, tuple[dict[str, Any], dict[str, Any]]] = {}
+    worker_count = min(args.workers, len(pending))
+    with ThreadPoolExecutor(
+            max_workers=worker_count, thread_name_prefix="c2puzzle-trial") as executor:
+        futures: dict[Future[tuple[dict[str, Any], dict[str, Any]]], Trial] = {
+            executor.submit(
+                run_trial_task, args, trial, total_trials, trials_root, template,
+                ground_truth, builds): trial
+            for trial in pending
+        }
+        stop_after_failure = False
+        for future in as_completed(futures):
+            trial = futures[future]
+            if future.cancelled():
+                continue
+            final_result, summary = future.result()
+            results[trial.sequence] = (final_result, summary)
+            if (args.fail_fast and summary["status"] != "completed" and
+                    not stop_after_failure):
+                stop_after_failure = True
+                for other in futures:
+                    if other is not future:
+                        other.cancel()
+    return results
+
+
 def snapshot_run_materials(output: Path, cases: Sequence[CaseInput],
                            template_path: Path, schema_path: Path,
                            ground_truth_path: Path | None) -> dict[str, Any]:
@@ -529,8 +692,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if len(set(args.representations)) != len(args.representations):
         raise RunnerError("representation selection contains duplicates")
     if (args.timeout_seconds < 1 or args.runtime_timeout_seconds < 1 or
-            args.delay_seconds < 0 or args.retry_delay_seconds < 0 or args.max_attempts < 1):
-        raise RunnerError("timeouts and max attempts must be positive; delays must be nonnegative")
+            args.delay_seconds < 0 or args.retry_delay_seconds < 0 or
+            args.max_attempts < 1 or args.workers < 1):
+        raise RunnerError(
+            "timeouts, max attempts, and workers must be positive; "
+            "delays must be nonnegative")
     template_path = args.prompt_template.resolve()
     template = read_text(template_path)
     if "{content}" not in template:
@@ -554,6 +720,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps({
                 "dry_run": True,
                 "seed": args.seed,
+                "workers": args.workers,
                 "input_order": [case.case_id for case in cases],
                 "representation_order": args.representation_order,
                 "trials": [
@@ -729,6 +896,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "cli_versions": cli_versions,
         "trial_count": len(plan),
         "trial_order": [trial.name for trial in plan],
+        "execution": {
+            "default_workers": args.workers,
+            "invocations": [],
+        },
     }
     manifest_path = output / "run_manifest.json"
     if args.resume:
@@ -738,12 +909,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             raise RunnerError(f"cannot resume without a valid run_manifest.json: {error}") from error
         if previous_manifest.get("plan_fingerprint") != fingerprint:
             raise RunnerError("resume configuration does not match the existing run manifest")
-        append_event(output / "resume_events.jsonl", {
-            "resumed_at": datetime.now().astimezone().isoformat(),
-            "plan_fingerprint": fingerprint,
-            "max_attempts": args.max_attempts,
-            "cli_versions": cli_versions,
-        })
+        manifest = previous_manifest
+        execution = manifest.setdefault("execution", {})
+        execution.setdefault("default_workers", args.workers)
+        execution.setdefault("invocations", [])
     else:
         manifest_path.write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -754,6 +923,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "preflight_only": True,
             "planned": len(plan),
             "executed": 0,
+            "workers": args.workers,
             "output_directory": str(output),
         }
         (output / "summary.json").write_text(
@@ -763,8 +933,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     trials_root = output / "trials"
     trials_root.mkdir(exist_ok=True)
-    summaries: list[dict[str, Any]] = []
-    finals: list[dict[str, Any]] = []
+    finals_by_sequence: dict[int, dict[str, Any]] = {}
+    pending: list[Trial] = []
     skipped = 0
     for trial in plan:
         trial_root = trials_root / trial.name
@@ -773,77 +943,52 @@ def main(argv: Sequence[str] | None = None) -> int:
             previous_final = json.loads(final_path.read_text(encoding="utf-8"))
             if previous_final.get("cli_status") == "completed":
                 print(f"[{trial.sequence}/{len(plan)}] {trial.name} (already complete)", flush=True)
-                finals.append(previous_final)
+                finals_by_sequence[trial.sequence] = previous_final
                 skipped += 1
                 continue
-        trial_root.mkdir(parents=True, exist_ok=True)
-        content = read_text(trial.input_path)
-        prompt = render_prompt(template, trial, content)
-        print(f"[{trial.sequence}/{len(plan)}] {trial.name}", flush=True)
-        attempt_results = read_attempt_results(trial_root)
-        while (len(attempt_results) < args.max_attempts and
-               (not attempt_results or attempt_results[-1].get("status") != "completed")):
-            attempt_number = len(attempt_results) + 1
-            attempt_dir = trial_root / f"attempt_{attempt_number:02d}"
-            result = execute_trial(args, trial, prompt, attempt_dir)
-            result["attempt_directory"] = attempt_dir.name
-            attempt_results.append(result)
-            if result["status"] != "completed" and len(attempt_results) < args.max_attempts:
-                time.sleep(args.retry_delay_seconds)
-        result = attempt_results[-1]
-        attempt_dir = trial_root / result["attempt_directory"]
-        response_text = read_text(attempt_dir / "response.txt")
-        parsed = evaluation.parse_response(response_text)
-        truth = ground_truth.get(trial.case_id)
-        if truth:
-            answer = parsed.get("answer") or {}
-            if truth.get("expected") == "bad" and answer.get("status") == "solved":
-                witness = answer["invalid_operations"][0]["witness_stdin"]
-            else:
-                witness = str(truth.get("canonical_witness_stdin", "0\n"))
-            runtime = evaluation.verify_runtime(
-                builds.get(trial.case_id), witness, truth["expected"],
-                truth.get("expected_asan", []), args.runtime_timeout_seconds)
-        else:
-            runtime = {"status": "unavailable", "reason": "no_bound_ground_truth"}
-        score = evaluation.score_answer(parsed, truth, trial.representation, runtime)
-        evaluation.write_json(trial_root / "parsed_response.json", parsed)
-        evaluation.write_json(trial_root / "verification.json", runtime)
-        evaluation.write_json(trial_root / "score.json", score)
-        final_result = {
-            "format": "CLI-LLM-TRIAL-FINAL-1",
-            "trial": trial_document(trial),
-            "cli_status": result["status"],
-            "returncode": result.get("returncode"),
-            "selected_attempt": result["attempt_directory"],
-            "attempts": len(attempt_results),
-            "attempt_history": [
-                {"attempt": item["attempt_directory"], "status": item.get("status"),
-                 "returncode": item.get("returncode"),
-                 "elapsed_seconds": item.get("elapsed_seconds")}
-                for item in attempt_results
-            ],
-            "elapsed_seconds": sum(float(item.get("elapsed_seconds", 0)) for item in attempt_results),
-            "usage": result.get("usage"),
-            "parsed_response": parsed,
-            "runtime_verification": runtime,
-            "score": score,
-        }
-        evaluation.write_json(final_path, final_result)
-        finals.append(final_result)
-        summaries.append({
-            "trial": trial.name,
-            "status": result["status"],
-            "returncode": result["returncode"],
-            "attempts": len(attempt_results),
-            "elapsed_seconds": final_result["elapsed_seconds"],
-            "response_characters": result["response_characters"],
-            "classification": score["classification"],
+        pending.append(trial)
+
+    execution_started_at = datetime.now().astimezone().isoformat()
+    execution = manifest.setdefault("execution", {})
+    invocations = execution.setdefault("invocations", [])
+    invocation: dict[str, Any] = {
+        "invocation": len(invocations) + 1,
+        "resume": args.resume,
+        "workers": args.workers,
+        "started_at": execution_started_at,
+        "completed_at": None,
+        "planned_trials": len(plan),
+        "pending_trials": len(pending),
+        "skipped_completed": skipped,
+    }
+    invocations.append(invocation)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.resume:
+        append_event(output / "resume_events.jsonl", {
+            "resumed_at": execution_started_at,
+            "plan_fingerprint": fingerprint,
+            "max_attempts": args.max_attempts,
+            "workers": args.workers,
+            "cli_versions": cli_versions,
         })
-        if result["status"] != "completed" and args.fail_fast:
-            break
-        if args.delay_seconds:
-            time.sleep(args.delay_seconds)
+
+    executed = run_trials_parallel(
+        args, pending, len(plan), trials_root, template, ground_truth, builds)
+    summaries_by_sequence: dict[int, dict[str, Any]] = {}
+    for sequence, (final_result, summary) in executed.items():
+        finals_by_sequence[sequence] = final_result
+        summaries_by_sequence[sequence] = summary
+
+    finals = [
+        finals_by_sequence[trial.sequence]
+        for trial in plan if trial.sequence in finals_by_sequence
+    ]
+    summaries = [
+        summaries_by_sequence[trial.sequence]
+        for trial in plan if trial.sequence in summaries_by_sequence
+    ]
+    execution_completed_at = datetime.now().astimezone().isoformat()
 
     statistics = evaluation.write_statistics(output, finals)
     final_summary = {
@@ -852,12 +997,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         "available_results": len(finals),
         "executed_this_invocation": len(summaries),
         "skipped_completed_on_resume": skipped,
+        "workers": args.workers,
+        "started_at": execution_started_at,
+        "completed_at": execution_completed_at,
         "completed": sum(item.get("cli_status") == "completed" for item in finals),
         "failed": sum(item.get("cli_status") != "completed" for item in finals),
         "trials": summaries,
         "statistics": statistics,
         "output_directory": str(output),
     }
+    if len(finals) < len(plan):
+        invocation_status = "partial"
+    elif final_summary["failed"]:
+        invocation_status = "completed_with_failures"
+    else:
+        invocation_status = "completed"
+    invocation.update({
+        "completed_at": execution_completed_at,
+        "executed_trials": len(summaries),
+        "available_results": len(finals),
+        "status": invocation_status,
+    })
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "summary.json").write_text(
         json.dumps(final_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(final_summary, ensure_ascii=False, indent=2))

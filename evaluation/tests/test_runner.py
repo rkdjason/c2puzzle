@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import threading
+import time
 import unittest
 
 
@@ -16,6 +18,15 @@ import runner
 
 
 class RunnerTests(unittest.TestCase):
+    def test_codex_cyber_policy_error_is_detected_as_refusal(self):
+        message = "This content was flagged for possible cybersecurity risk."
+        stdout = "\n".join((
+            json.dumps({"type": "thread.started"}),
+            json.dumps({"type": "error", "message": message}),
+        ))
+        self.assertEqual(runner.extract_codex_policy_refusal(stdout), message)
+        self.assertIsNone(runner.extract_codex_policy_refusal("not json"))
+
     def make_sources(self, root: Path) -> list[Path]:
         sources: list[Path] = []
         for name, value in (("J02", 2), ("J01", 1)):
@@ -70,6 +81,23 @@ args, _ = ap.parse_known_args()
             self.assertTrue(
                 (prepared / "converter_runs" / "J02" / "private" /
                  "surface_abstraction_ledger.json").is_file())
+
+    def test_duplicate_bad_good_names_include_parent_case_id(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            paths = []
+            for case_id in ("63072", "233044"):
+                directory = root / case_id
+                directory.mkdir()
+                for label in ("bad", "good"):
+                    path = directory / f"{label}.c"
+                    path.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+                    paths.append(path)
+
+            self.assertEqual(
+                [case_id for case_id, _ in runner.unique_source_ids(paths)],
+                ["63072_bad", "63072_good", "233044_bad", "233044_good"],
+            )
 
     def test_resume_loader_rejects_changed_or_reordered_sources(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -253,6 +281,135 @@ args, _ = ap.parse_known_args()
             finally:
                 runner.execute_trial = original_execute
                 runner.command_version = original_version
+
+    def test_resume_retries_failed_trials_with_new_attempt_directories(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = self.make_sources(root)[0]
+            converter = self.make_converter(root)
+            output = root / "result"
+            calls: list[str] = []
+            complete = False
+
+            def fake_execute(args, trial, prompt, attempt_dir):
+                calls.append(attempt_dir.name)
+                attempt_dir.mkdir(parents=True)
+                answer = {"status": "safe", "invalid_operations": [], "summary": "safe"}
+                response = json.dumps(answer) if complete else ""
+                for name, value in (("request.txt", prompt), ("response.txt", response),
+                                    ("stdout.txt", ""), ("stderr.txt", "")):
+                    (attempt_dir / name).write_text(value, encoding="utf-8")
+                result = {
+                    "status": "completed" if complete else "cli_error",
+                    "returncode": 0 if complete else 1,
+                    "elapsed_seconds": 0.01,
+                    "response_characters": len(response),
+                }
+                (attempt_dir / "result.json").write_text(
+                    json.dumps(result), encoding="utf-8")
+                return result
+
+            original_execute = runner.execute_trial
+            original_version = runner.command_version
+            try:
+                runner.execute_trial = fake_execute
+                runner.command_version = lambda command: {
+                    "command": command, "found": True, "version": "fake"}
+                arguments = [
+                    "--input", str(source), "--converter", str(converter),
+                    "--provider", "codex", "--repetitions", "1",
+                    "--max-attempts", "1", "--runtime-verification", "off",
+                    "--output-dir", str(output),
+                ]
+                self.assertEqual(runner.main(arguments), 2)
+                complete = True
+                self.assertEqual(runner.main(arguments + ["--resume"]), 0)
+            finally:
+                runner.execute_trial = original_execute
+                runner.command_version = original_version
+
+            self.assertEqual(calls, ["attempt_01", "attempt_01", "attempt_02", "attempt_02"])
+            finals = list((output / "trials").glob("*/final.json"))
+            self.assertEqual(len(finals), 2)
+            for final_path in finals:
+                final = json.loads(final_path.read_text(encoding="utf-8"))
+                self.assertEqual(final["cli_status"], "completed")
+                self.assertEqual(final["attempts"], 2)
+
+    def test_four_workers_run_concurrently_and_results_remain_ordered(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            sources = []
+            for index in range(3):
+                source = root / f"K{index}.c"
+                source.write_text(
+                    f"int main(void) {{ return {index}; }}\n", encoding="utf-8")
+                sources.append(source)
+            converter = self.make_converter(root)
+            output = root / "result"
+            lock = threading.Lock()
+            active = 0
+            maximum_active = 0
+
+            def fake_execute(args, trial, prompt, attempt_dir):
+                nonlocal active, maximum_active
+                attempt_dir.mkdir(parents=True)
+                with lock:
+                    active += 1
+                    maximum_active = max(maximum_active, active)
+                time.sleep(0.05)
+                text = json.dumps({
+                    "status": "safe", "invalid_operations": [], "summary": "safe"})
+                for name, value in (("request.txt", prompt), ("response.txt", text),
+                                    ("stdout.txt", ""), ("stderr.txt", "")):
+                    (attempt_dir / name).write_text(value, encoding="utf-8")
+                with lock:
+                    active -= 1
+                result = {
+                    "status": "completed", "returncode": 0,
+                    "elapsed_seconds": 0.05, "response_characters": len(text),
+                }
+                (attempt_dir / "result.json").write_text(
+                    json.dumps(result), encoding="utf-8")
+                return result
+
+            original_execute = runner.execute_trial
+            original_version = runner.command_version
+            try:
+                runner.execute_trial = fake_execute
+                runner.command_version = lambda command: {
+                    "command": command, "found": True, "version": "fake"}
+                arguments: list[str] = []
+                for source in sources:
+                    arguments.extend(("--input", str(source)))
+                arguments.extend((
+                    "--converter", str(converter), "--provider", "codex",
+                    "--repetitions", "1", "--workers", "4",
+                    "--runtime-verification", "off", "--output-dir", str(output),
+                ))
+                self.assertEqual(runner.main(arguments), 0)
+            finally:
+                runner.execute_trial = original_execute
+                runner.command_version = original_version
+
+            self.assertEqual(maximum_active, 4)
+            summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["workers"], 4)
+            self.assertEqual(
+                [item["trial"] for item in summary["trials"]],
+                [
+                    "0001_codex_K0_c_r01", "0002_codex_K0_puzzle_r01",
+                    "0003_codex_K1_puzzle_r01", "0004_codex_K1_c_r01",
+                    "0005_codex_K2_c_r01", "0006_codex_K2_puzzle_r01",
+                ],
+            )
+            manifest = json.loads(
+                (output / "run_manifest.json").read_text(encoding="utf-8"))
+            invocation = manifest["execution"]["invocations"][0]
+            self.assertEqual(invocation["workers"], 4)
+            self.assertEqual(invocation["status"], "completed")
+            self.assertIsNotNone(invocation["started_at"])
+            self.assertIsNotNone(invocation["completed_at"])
 
     def test_dry_run_converts_but_makes_no_model_call(self):
         with tempfile.TemporaryDirectory() as temporary:
