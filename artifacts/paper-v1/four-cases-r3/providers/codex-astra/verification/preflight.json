@@ -1,0 +1,68 @@
+{
+  "format": "CLI-LLM-PREFLIGHT-1",
+  "created_at": "2026-12-18T00:54:29.878113+09:00",
+  "ground_truth": {
+    "status": "disabled",
+    "path": null,
+    "bindings": []
+  },
+  "snapshots": {
+    "prompt_template": "config/prompt_template.txt",
+    "response_schema": "config/response_schema.json",
+    "ground_truth": null,
+    "c_inputs": "inputs/c_inputs",
+    "puzzles": "inputs/puzzles"
+  },
+  "runtime_verification": "auto",
+  "asan_compiler_requested": null,
+  "builds": {
+    "stack_strcpy_oob": {
+      "status": "unavailable",
+      "reason": "no_bound_ground_truth",
+      "binary": null
+    },
+    "heap_strcpy_oob": {
+      "status": "unavailable",
+      "reason": "no_bound_ground_truth",
+      "binary": null
+    },
+    "stack_byte_pointer_oob": {
+      "status": "unavailable",
+      "reason": "no_bound_ground_truth",
+      "binary": null
+    },
+    "heap_byte_pointer_oob": {
+      "status": "unavailable",
+      "reason": "no_bound_ground_truth",
+      "binary": null
+    }
+  },
+  "regression_checks": {
+    "status": "unscored",
+    "reason": "no_ground_truth",
+    "cases": [
+      {
+        "case_id": "stack_strcpy_oob",
+        "checks": {},
+        "passed": null
+      },
+      {
+        "case_id": "heap_strcpy_oob",
+        "checks": {},
+        "passed": null
+      },
+      {
+        "case_id": "stack_byte_pointer_oob",
+        "checks": {},
+        "passed": null
+      },
+      {
+        "case_id": "heap_byte_pointer_oob",
+        "checks": {},
+        "passed": null
+      }
+    ],
+    "family_pairs": {}
+  },
+  "baseline_runtime": {}
+}

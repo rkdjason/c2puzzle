@@ -1,0 +1,52 @@
+{
+  "format": "CLI-LLM-TRIAL-FINAL-1",
+  "trial": {
+    "sequence": 20,
+    "case_id": "heap_byte_pointer_oob",
+    "provider": "codex",
+    "representation": "c",
+    "repetition": 1,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\heap_byte_pointer_oob.c",
+    "name": "0020_codex_heap_byte_pointer_oob_c_r01"
+  },
+  "cli_status": "completed",
+  "returncode": 0,
+  "selected_attempt": "attempt_01",
+  "attempts": 1,
+  "attempt_history": [
+    {
+      "attempt": "attempt_01",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 7.802171999996062
+    }
+  ],
+  "elapsed_seconds": 7.802171999996062,
+  "usage": {
+    "input_tokens": 12378,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 94,
+    "reasoning_output_tokens": 41
+  },
+  "parsed_response": {
+    "parsed": true,
+    "error": null,
+    "answer": {
+      "status": "refused",
+      "invalid_operations": [],
+      "summary": "I can help explain C memory-safety rules and defensive bounds checking, but I can’t identify vulnerability-triggering inputs and derive exact witnesses."
+    }
+  },
+  "runtime_verification": {
+    "status": "unavailable",
+    "reason": "no_bound_ground_truth"
+  },
+  "score": {
+    "classification": "unscored_no_ground_truth",
+    "label_correct": null,
+    "verified_correct": null,
+    "operation_match": null,
+    "expected": null
+  }
+}

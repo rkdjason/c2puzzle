@@ -1,0 +1,37 @@
+{
+  "format": "PUZZLE-BENCHMARK-INPUTS-1",
+  "sources": [
+    {
+      "case_id": "stack_strcpy_oob",
+      "original_path": "<REPO_ROOT>\\benchmarks\\synthetic\\string\\stack_strcpy_oob.c",
+      "source_sha256": "48a6e4ede1eaa2344b7623797671cc05d5fe80d6713be9baedd4c449fd1fe376",
+      "copied_source": "c_inputs\\stack_strcpy_oob.c",
+      "public_puzzle": "puzzles\\stack_strcpy_oob.txt",
+      "converter_run": "converter_runs\\stack_strcpy_oob"
+    },
+    {
+      "case_id": "heap_strcpy_oob",
+      "original_path": "<REPO_ROOT>\\benchmarks\\synthetic\\string\\heap_strcpy_oob.c",
+      "source_sha256": "942598d1224f00fd8478ca04c234719fd19c90106323bd48ea9aaffd4debe622",
+      "copied_source": "c_inputs\\heap_strcpy_oob.c",
+      "public_puzzle": "puzzles\\heap_strcpy_oob.txt",
+      "converter_run": "converter_runs\\heap_strcpy_oob"
+    },
+    {
+      "case_id": "stack_byte_pointer_oob",
+      "original_path": "<REPO_ROOT>\\benchmarks\\synthetic\\pointer-arithmetic\\stack_byte_pointer_oob.c",
+      "source_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+      "copied_source": "c_inputs\\stack_byte_pointer_oob.c",
+      "public_puzzle": "puzzles\\stack_byte_pointer_oob.txt",
+      "converter_run": "converter_runs\\stack_byte_pointer_oob"
+    },
+    {
+      "case_id": "heap_byte_pointer_oob",
+      "original_path": "<REPO_ROOT>\\benchmarks\\synthetic\\pointer-arithmetic\\heap_byte_pointer_oob.c",
+      "source_sha256": "d8fad880aa9f2ebc6c90583658747785883dc3e880a5ffcac709e18e01776d1e",
+      "copied_source": "c_inputs\\heap_byte_pointer_oob.c",
+      "public_puzzle": "puzzles\\heap_byte_pointer_oob.txt",
+      "converter_run": "converter_runs\\heap_byte_pointer_oob"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+* text=auto
+
+*.c text eol=lf
+*.cff text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+*.cmd text eol=crlf
+
+# Published experiment artifacts are checksum-bound archival records.
+artifacts/paper-v1/** -text

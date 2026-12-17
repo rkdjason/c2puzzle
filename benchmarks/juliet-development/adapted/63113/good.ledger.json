@@ -1,0 +1,61 @@
+{
+  "sard_id": 63113,
+  "label": "good",
+  "upstream_source": "upstream/63113/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_02.c",
+  "upstream_sha256": "96d8d30cc450be4cf0bf62b6b954a1065b7d5983532c5aec75b6d2b8091b1e16",
+  "adapted_sha256": "6dcfd58f4baa11595bccea731c38a556c63a7baf05b981489f5dc9b8f7064334",
+  "entry": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_02_good",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "good"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBadBuffer",
+      "original": "char * dataBadBuffer = (char *)ALLOCA((10)*sizeof(char));",
+      "replacement": "char dataBadBuffer[(10)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataGoodBuffer",
+      "original": "char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));",
+      "replacement": "char dataGoodBuffer[(10+1)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBadBuffer",
+      "original": "char * dataBadBuffer = (char *)ALLOCA((10)*sizeof(char));",
+      "replacement": "char dataBadBuffer[(10)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataGoodBuffer",
+      "original": "char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));",
+      "replacement": "char dataGoodBuffer[(10+1)];"
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "source",
+      "initializer": "SRC_STRING"
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "source",
+      "initializer": "SRC_STRING"
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 3
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

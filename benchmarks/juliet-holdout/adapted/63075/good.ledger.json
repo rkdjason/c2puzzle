@@ -1,0 +1,79 @@
+{
+  "sard_id": 63075,
+  "label": "good",
+  "upstream_source": "upstream/63075/src/testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_04.c",
+  "upstream_sha256": "cb1e89c74e93435f6f0930bb9bbd49668530c12e95d11f39137152604eb866a2",
+  "adapted_sha256": "96c76137d61240830bd51ba65e2b4b102f58d0d0d697ebebad6d32a6c3106f2c",
+  "entry": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_04_good",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "good"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "fold_file_scope_integer_constant",
+      "name": "STATIC_CONST_TRUE",
+      "value": 1,
+      "count": 2
+    },
+    {
+      "rule": "fold_file_scope_integer_constant",
+      "name": "STATIC_CONST_FALSE",
+      "value": 0,
+      "count": 2
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBadBuffer",
+      "original": "char * dataBadBuffer = (char *)ALLOCA((10)*sizeof(char));",
+      "replacement": "char dataBadBuffer[(10)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataGoodBuffer",
+      "original": "char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));",
+      "replacement": "char dataGoodBuffer[(10+1)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBadBuffer",
+      "original": "char * dataBadBuffer = (char *)ALLOCA((10)*sizeof(char));",
+      "replacement": "char dataBadBuffer[(10)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataGoodBuffer",
+      "original": "char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));",
+      "replacement": "char dataGoodBuffer[(10+1)];"
+    },
+    {
+      "rule": "materialize_platform_size_t",
+      "replacement": "unsigned long",
+      "abi": "x86_64-linux-gnu",
+      "count": 2
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "source",
+      "initializer": "SRC_STRING"
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "source",
+      "initializer": "SRC_STRING"
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 3
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

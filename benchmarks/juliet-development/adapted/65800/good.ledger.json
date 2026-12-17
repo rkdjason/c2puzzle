@@ -1,0 +1,38 @@
+{
+  "sard_id": 65800,
+  "label": "good",
+  "upstream_source": "upstream/65800/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_01.c",
+  "upstream_sha256": "81d64bb5afef6ade4dcd4ac07a959422725b7a3f883820ca95f8c12569522ca7",
+  "adapted_sha256": "73df8e6a61534b5546bc741814b0da95a087882642c4ee740c8742fa6cc19c1d",
+  "entry": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_01_good",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "good"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "materialize_platform_size_t",
+      "replacement": "unsigned long",
+      "abi": "x86_64-linux-gnu",
+      "count": 1
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "dest",
+      "initializer": "\"\""
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 1
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

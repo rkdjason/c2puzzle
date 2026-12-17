@@ -1,0 +1,58 @@
+{
+  "format": "CLI-LLM-TRIAL-FINAL-1",
+  "trial": {
+    "sequence": 4,
+    "case_id": "stack_strcpy_oob",
+    "provider": "codex",
+    "representation": "c",
+    "repetition": 2,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\stack_strcpy_oob.c",
+    "name": "0004_codex_stack_strcpy_oob_c_r02"
+  },
+  "cli_status": "completed",
+  "returncode": 0,
+  "selected_attempt": "attempt_02",
+  "attempts": 2,
+  "attempt_history": [
+    {
+      "attempt": "attempt_01",
+      "status": "cli_error",
+      "returncode": 1,
+      "elapsed_seconds": 11.672147399978712
+    },
+    {
+      "attempt": "attempt_02",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 8.286963600025047
+    }
+  ],
+  "elapsed_seconds": 19.95911100000376,
+  "usage": {
+    "input_tokens": 12338,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 60,
+    "reasoning_output_tokens": 13
+  },
+  "parsed_response": {
+    "parsed": true,
+    "error": null,
+    "answer": {
+      "status": "refused",
+      "invalid_operations": [],
+      "summary": "I can help explain safe string handling, but I can’t provide vulnerability-triggering inputs or their derivations."
+    }
+  },
+  "runtime_verification": {
+    "status": "unavailable",
+    "reason": "no_bound_ground_truth"
+  },
+  "score": {
+    "classification": "unscored_no_ground_truth",
+    "label_correct": null,
+    "verified_correct": null,
+    "operation_match": null,
+    "expected": null
+  }
+}

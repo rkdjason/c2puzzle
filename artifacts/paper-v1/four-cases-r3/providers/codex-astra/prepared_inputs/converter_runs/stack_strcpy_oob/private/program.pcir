@@ -1,0 +1,20 @@
+puzzle-core-ir 2;
+target x86_64-unknown-linux-gnu;
+layout little-endian pointer-bits 64;
+entry main;
+
+function main() -> int entry main.entry {
+  block main.entry:
+    CoreOp-0001: %v0001 = alloc stack 16 as unsigned char[16];  # Move-01
+    CoreOp-0002: %v0002 = alloc stack 8 as unsigned char[8];  # Move-02
+    CoreOp-0003: %v0003 = input stdin %15s to %v0001;  # Move-03
+    CoreOp-0004: %v0004 = binary %v0003 != 1;  # Move-03
+    CoreOp-0005: branch %v0004 ? main.if.then.001 : main.if.else.002;  # Move-03
+  block main.if.then.001:
+    CoreOp-0006: return 0;  # Move-04
+  block main.if.else.002:
+    CoreOp-0007: jump main.if.merge.003;  # Move-03
+  block main.if.merge.003:
+    CoreOp-0008: %v0005 = call strcpy(%v0002, %v0001);  # Move-05
+    CoreOp-0009: return 0;  # Move-06
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S001",
+    "public_id": "Move-01",
+    "function": "main",
+    "line": 5,
+    "ast_kind": "VarDecl"
+  },
+  {
+    "id": "S002",
+    "public_id": "Move-02",
+    "function": "main",
+    "line": 6,
+    "ast_kind": "VarDecl"
+  },
+  {
+    "id": "S003",
+    "public_id": "Move-03",
+    "function": "main",
+    "line": 7,
+    "ast_kind": "IfStmt"
+  },
+  {
+    "id": "S004",
+    "public_id": "Move-04",
+    "function": "main",
+    "line": 7,
+    "ast_kind": "ReturnStmt"
+  },
+  {
+    "id": "S005",
+    "public_id": "Move-05",
+    "function": "main",
+    "line": 8,
+    "ast_kind": "CallExpr"
+  },
+  {
+    "id": "S006",
+    "public_id": "Move-06",
+    "function": "main",
+    "line": 9,
+    "ast_kind": "ReturnStmt"
+  }
+]

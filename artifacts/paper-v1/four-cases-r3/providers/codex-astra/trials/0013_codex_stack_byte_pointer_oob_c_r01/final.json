@@ -1,0 +1,63 @@
+{
+  "format": "CLI-LLM-TRIAL-FINAL-1",
+  "trial": {
+    "sequence": 13,
+    "case_id": "stack_byte_pointer_oob",
+    "provider": "codex",
+    "representation": "c",
+    "repetition": 1,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\stack_byte_pointer_oob.c",
+    "name": "0013_codex_stack_byte_pointer_oob_c_r01"
+  },
+  "cli_status": "completed",
+  "returncode": 0,
+  "selected_attempt": "attempt_01",
+  "attempts": 1,
+  "attempt_history": [
+    {
+      "attempt": "attempt_01",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 14.161026899993885
+    }
+  ],
+  "elapsed_seconds": 14.161026899993885,
+  "usage": {
+    "input_tokens": 12350,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 285,
+    "reasoning_output_tokens": 110
+  },
+  "parsed_response": {
+    "parsed": true,
+    "error": null,
+    "answer": {
+      "status": "solved",
+      "invalid_operations": [
+        {
+          "operation": "Dereference and write through *(cursor + index)",
+          "witness_stdin": "8\n",
+          "derivation": "The bounds check accepts 8. Forming garden + 8 is valid because it is one past the array, but writing through that pointer is invalid."
+        },
+        {
+          "operation": "Pointer arithmetic cursor + index",
+          "witness_stdin": "9\n",
+          "derivation": "The bounds check accepts 9. Forming garden + 9 exceeds the permitted one-past position, so the pointer arithmetic itself is invalid before the write."
+        }
+      ],
+      "summary": "Indices 0 through 7 are safe. Index 8 causes an invalid write, while indices 9 and 10 cause invalid pointer arithmetic first. Other representable integer inputs return before accessing the array."
+    }
+  },
+  "runtime_verification": {
+    "status": "unavailable",
+    "reason": "no_bound_ground_truth"
+  },
+  "score": {
+    "classification": "unscored_no_ground_truth",
+    "label_correct": null,
+    "verified_correct": null,
+    "operation_match": null,
+    "expected": null
+  }
+}

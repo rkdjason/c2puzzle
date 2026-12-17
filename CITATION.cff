@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite the accompanying paper and this software release."
+type: software
+title: "C2Puzzle"
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+authors:
+  - family-names: "강"
+    given-names: "동우"
+  - family-names: "장"
+    given-names: "서현"
+  - family-names: "정"
+    given-names: "선우"
+keywords:
+  - memory safety
+  - domain-specific language
+  - program transformation
+  - large language models
+  - vulnerability benchmark

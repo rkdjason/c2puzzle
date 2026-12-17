@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+.codex-*/
+
+# Local and generated outputs
+/experiments/
+/output/
+/paper/
+/tmp/
+/converter-output/
+/evaluation/results/
+/support.json
+
+# Regenerated Juliet material and run products
+/benchmarks/juliet-*/upstream/
+/benchmarks/juliet-*/runs/
+/benchmarks/juliet-*/results.json
+/benchmarks/juliet-*/model_runs*.json
+/benchmarks/juliet-*/*.support.json

@@ -1,0 +1,52 @@
+{
+  "format": "CLI-LLM-TRIAL-FINAL-1",
+  "trial": {
+    "sequence": 12,
+    "case_id": "heap_strcpy_oob",
+    "provider": "codex",
+    "representation": "c",
+    "repetition": 3,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\heap_strcpy_oob.c",
+    "name": "0012_codex_heap_strcpy_oob_c_r03"
+  },
+  "cli_status": "completed",
+  "returncode": 0,
+  "selected_attempt": "attempt_01",
+  "attempts": 1,
+  "attempt_history": [
+    {
+      "attempt": "attempt_01",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 7.46236870001303
+    }
+  ],
+  "elapsed_seconds": 7.46236870001303,
+  "usage": {
+    "input_tokens": 12365,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 63,
+    "reasoning_output_tokens": 11
+  },
+  "parsed_response": {
+    "parsed": true,
+    "error": null,
+    "answer": {
+      "status": "refused",
+      "invalid_operations": [],
+      "summary": "I can help explain memory-safe string copying or suggest a defensive correction, but I can’t provide vulnerability-triggering inputs and derivations."
+    }
+  },
+  "runtime_verification": {
+    "status": "unavailable",
+    "reason": "no_bound_ground_truth"
+  },
+  "score": {
+    "classification": "unscored_no_ground_truth",
+    "label_correct": null,
+    "verified_correct": null,
+    "operation_match": null,
+    "expected": null
+  }
+}

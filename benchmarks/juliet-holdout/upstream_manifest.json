@@ -1,0 +1,70 @@
+{
+  "format": "JULIET-UPSTREAM-MANIFEST-1",
+  "source": "NIST SARD individual accepted Juliet cases",
+  "cases": [
+    {
+      "sard_id": 63074,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/63074-v1.0.0.zip",
+      "zip_sha256": "3c5e151a140c851f987ac8a820f8ba804cfb83169d5f88053908c3c12d1c1355",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_03.c",
+      "source_sha256": "0cc8ebd87b92b64b035ff492bf05f014cf408a2546351d131f34bde715341bc7"
+    },
+    {
+      "sard_id": 63075,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/63075-v1.0.0.zip",
+      "zip_sha256": "e716a2c63a314bb1a7f768e0c07cb1f5dfb2620c223173a00a14d3b5c823deb6",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_04.c",
+      "source_sha256": "cb1e89c74e93435f6f0930bb9bbd49668530c12e95d11f39137152604eb866a2"
+    },
+    {
+      "sard_id": 63114,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/63114-v1.0.0.zip",
+      "zip_sha256": "77e7b7e347be0ddd27f5751982c49707fcbccb55855dc1d436afa279aed97ad9",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_03.c",
+      "source_sha256": "50b9098e0361e6959a25484fd02883345f1e32463870d7797e393f265a9ca00b"
+    },
+    {
+      "sard_id": 63115,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/63115-v1.0.0.zip",
+      "zip_sha256": "2ec26fa3c1fd65c101725d66b96c75fe4972b90d7ff433a4f0ca8e55a5c3d4d9",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s02/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_04.c",
+      "source_sha256": "14321afede09455e3b743f37f100668f0372c96148ca8f7cd3470145f97821aa"
+    },
+    {
+      "sard_id": 65802,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/65802-v1.0.0.zip",
+      "zip_sha256": "3511fbb1187293efd8655d1c20e747d5b88efbba4242cb89c6b984ab19f828c1",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_03.c",
+      "source_sha256": "b42aa82dc4520e748821aca84a15e881ec61f2311259be674d233ff5b460be98"
+    },
+    {
+      "sard_id": 65803,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/65803-v1.0.0.zip",
+      "zip_sha256": "9b377828d16b8b2975aab7c370be868abc071289f0149c3b1bdedd4ce66953db",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_04.c",
+      "source_sha256": "1c58e78d4c7c62d42abafe408af756a3c029b844793bd8d3cf86867926c9b46e"
+    },
+    {
+      "sard_id": 67114,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/67114-v1.0.0.zip",
+      "zip_sha256": "e49c8977cf139c3871804e76edf250cafe1c08408cb2c3c3f02a896e9930265c",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_03.c",
+      "source_sha256": "22650600a0cb650beac4688be70ebe51b3efbda960b05652926d340513faa7b2"
+    },
+    {
+      "sard_id": 67115,
+      "version": "1.0.0",
+      "download_url": "https://samate.nist.gov/SARD/downloads/versions/67115-v1.0.0.zip",
+      "zip_sha256": "496b39b92e40396a6f3705eee520e2a7e08f2c64e2553c726c10526f97b30005",
+      "source": "src/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_04.c",
+      "source_sha256": "3db9e366063a096198eb21704aacb1f0de4e8cdeece2c2bd641ced41419134a4"
+    }
+  ]
+}

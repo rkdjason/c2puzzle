@@ -1,0 +1,13 @@
+{
+  "format": "C2PUZZLE-SANITIZATION-1",
+  "source": "evaluation/results/four-cases-r3",
+  "destination": "artifacts/paper-v1/four-cases-r3/providers/codex-astra",
+  "scope": "path normalization only; model responses and measurements unchanged",
+  "replacement_counts": {
+    "clang_paths": 8,
+    "codex_paths": 27,
+    "python_paths": 4,
+    "repository_paths": 141,
+    "temporary_paths": 0
+  }
+}

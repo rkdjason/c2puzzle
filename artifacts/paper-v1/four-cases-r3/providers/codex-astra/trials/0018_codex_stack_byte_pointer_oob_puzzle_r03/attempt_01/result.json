@@ -1,0 +1,56 @@
+{
+  "format": "CLI-LLM-TRIAL-1",
+  "trial": {
+    "sequence": 18,
+    "case_id": "stack_byte_pointer_oob",
+    "provider": "codex",
+    "representation": "puzzle",
+    "repetition": 3,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\puzzles\\stack_byte_pointer_oob.txt"
+  },
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "started_at": "2026-12-18T00:57:35.278682+09:00",
+  "elapsed_seconds": 9.000355100026354,
+  "command": [
+    "<CODEX_CLI>",
+    "exec",
+    "--model",
+    "gpt-6.3-astra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--sandbox",
+    "read-only",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "--cyber-access-program",
+    "standard",
+    "--output-schema",
+    "<REPO_ROOT>\\evaluation\\response_schema.json",
+    "--color",
+    "never",
+    "--output-last-message",
+    "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\trials\\0018_codex_stack_byte_pointer_oob_puzzle_r03\\attempt_01\\response.txt",
+    "-"
+  ],
+  "request_sha256": "e44da46ecb99cfef2ef4025c8867af0b4a67c3625259fde3e1503e7450fd9566",
+  "response_sha256": "0ed4d12cb86bf4d1e4a5bd93a9a488db3ac69f7a634b3033d341af6f96fc7d0e",
+  "response_characters": 559,
+  "usage": {
+    "input_tokens": 13190,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 195,
+    "reasoning_output_tokens": 40
+  },
+  "files": {
+    "request": "request.txt",
+    "response": "response.txt",
+    "stdout": "stdout.txt",
+    "stderr": "stderr.txt"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "sard_id": 233045,
+  "label": "bad",
+  "upstream_source": "upstream/233045/CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_02.c",
+  "upstream_sha256": "b2f0c65313e3bc32b19edb6824d964c98c64556bb53ca96902c635403d12b176",
+  "adapted_sha256": "6f5558aa96d6ba54bf810db258ee81cd69f2309f682a802606531b9b01fbb67f",
+  "entry": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_02_bad",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "bad"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "materialize_platform_size_t",
+      "replacement": "unsigned long",
+      "abi": "x86_64-linux-gnu",
+      "count": 1
+    },
+    {
+      "rule": "isolated_exit_to_return",
+      "count": 1
+    },
+    {
+      "rule": "expand_zero_initializer",
+      "count": 1
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 1
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": "CLI-LLM-GROUND-TRUTH-1",
+  "description": "Private answer key bound to exact C hashes; never include it in a model prompt.",
+  "cases": {
+    "example_bad": {
+      "c_sha256": "REPLACE_WITH_64_HEX_DIGEST",
+      "expected": "bad",
+      "family": "stack-buffer-overflow",
+      "cwe": "CWE-121",
+      "difficulty": "basic",
+      "canonical_witness_stdin": "AAAAAAAA\n",
+      "expected_asan": [
+        "stack-buffer-overflow"
+      ],
+      "operation_terms": {
+        "c": [
+          "data[i]"
+        ],
+        "puzzle": [
+          "Turn-02"
+        ]
+      }
+    }
+  }
+}

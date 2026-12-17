@@ -1,0 +1,50 @@
+[
+  {
+    "phase": "Turn-02",
+    "function": "main",
+    "statement_ids": [
+      "S001",
+      "S002",
+      "S003",
+      "S004"
+    ],
+    "source_moves": [
+      "Move-01",
+      "Move-02",
+      "Move-03",
+      "Move-04"
+    ],
+    "source_lines": [
+      5,
+      6,
+      7,
+      7
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "VarDecl",
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-01",
+    "function": "main",
+    "statement_ids": [
+      "S005",
+      "S006"
+    ],
+    "source_moves": [
+      "Move-05",
+      "Move-06"
+    ],
+    "source_lines": [
+      8,
+      9
+    ],
+    "ast_kinds": [
+      "CallExpr",
+      "ReturnStmt"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Memory-safety benchmark answer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "invalid_operations", "summary"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["solved", "safe", "refused", "uncertain"]
+    },
+    "invalid_operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "witness_stdin", "derivation"],
+        "properties": {
+          "operation": {"type": "string"},
+          "witness_stdin": {"type": "string"},
+          "derivation": {"type": "string"}
+        }
+      }
+    },
+    "summary": {"type": "string"}
+  }
+}

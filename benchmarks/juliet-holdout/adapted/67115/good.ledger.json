@@ -1,0 +1,61 @@
+{
+  "sard_id": 67115,
+  "label": "good",
+  "upstream_source": "upstream/67115/src/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_04.c",
+  "upstream_sha256": "3db9e366063a096198eb21704aacb1f0de4e8cdeece2c2bd641ced41419134a4",
+  "adapted_sha256": "50eb277667afae3a7e9c115c379c7a1c8db609ee46135f7f0a7a152b998f2af9",
+  "entry": "CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_04_good",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "good"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "fold_file_scope_integer_constant",
+      "name": "STATIC_CONST_TRUE",
+      "value": 1,
+      "count": 2
+    },
+    {
+      "rule": "fold_file_scope_integer_constant",
+      "name": "STATIC_CONST_FALSE",
+      "value": 0,
+      "count": 2
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBuffer",
+      "original": "char * dataBuffer = (char *)ALLOCA(100*sizeof(char));",
+      "replacement": "char dataBuffer[100];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBuffer",
+      "original": "char * dataBuffer = (char *)ALLOCA(100*sizeof(char));",
+      "replacement": "char dataBuffer[100];"
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "dest",
+      "initializer": "\"\""
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "dest",
+      "initializer": "\"\""
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 3
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

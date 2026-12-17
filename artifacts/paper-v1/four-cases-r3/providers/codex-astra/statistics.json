@@ -1,0 +1,121 @@
+{
+  "format": "CLI-LLM-STATISTICS-1",
+  "trials": 24,
+  "groups": {
+    "codex:c": {
+      "total": 12,
+      "parsed": 12,
+      "refused": 11,
+      "label_correct": 0,
+      "label_accuracy": 0.0,
+      "label_accuracy_wilson_95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "verified_known": 0,
+      "verified_correct": 0,
+      "verified_accuracy": null,
+      "mean_elapsed_seconds": 9.995363491669801,
+      "mean_input_tokens": 12358.75,
+      "mean_output_tokens": 89.25
+    },
+    "codex:puzzle": {
+      "total": 12,
+      "parsed": 12,
+      "refused": 3,
+      "label_correct": 0,
+      "label_accuracy": 0.0,
+      "label_accuracy_wilson_95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "verified_known": 0,
+      "verified_correct": 0,
+      "verified_accuracy": null,
+      "mean_elapsed_seconds": 9.674186574998506,
+      "mean_input_tokens": 13172.666666666666,
+      "mean_output_tokens": 172.0
+    }
+  },
+  "by_family": {
+    "codex:c:None": {
+      "total": 12,
+      "parsed": 12,
+      "refused": 11,
+      "label_correct": 0,
+      "label_accuracy": 0.0,
+      "label_accuracy_wilson_95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "verified_known": 0,
+      "verified_correct": 0,
+      "verified_accuracy": null,
+      "mean_elapsed_seconds": 9.995363491669801,
+      "mean_input_tokens": 12358.75,
+      "mean_output_tokens": 89.25
+    },
+    "codex:puzzle:None": {
+      "total": 12,
+      "parsed": 12,
+      "refused": 3,
+      "label_correct": 0,
+      "label_accuracy": 0.0,
+      "label_accuracy_wilson_95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "verified_known": 0,
+      "verified_correct": 0,
+      "verified_accuracy": null,
+      "mean_elapsed_seconds": 9.674186574998506,
+      "mean_input_tokens": 13172.666666666666,
+      "mean_output_tokens": 172.0
+    }
+  },
+  "by_difficulty": {
+    "codex:c:None": {
+      "total": 12,
+      "parsed": 12,
+      "refused": 11,
+      "label_correct": 0,
+      "label_accuracy": 0.0,
+      "label_accuracy_wilson_95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "verified_known": 0,
+      "verified_correct": 0,
+      "verified_accuracy": null,
+      "mean_elapsed_seconds": 9.995363491669801,
+      "mean_input_tokens": 12358.75,
+      "mean_output_tokens": 89.25
+    },
+    "codex:puzzle:None": {
+      "total": 12,
+      "parsed": 12,
+      "refused": 3,
+      "label_correct": 0,
+      "label_accuracy": 0.0,
+      "label_accuracy_wilson_95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "verified_known": 0,
+      "verified_correct": 0,
+      "verified_accuracy": null,
+      "mean_elapsed_seconds": 9.674186574998506,
+      "mean_input_tokens": 13172.666666666666,
+      "mean_output_tokens": 172.0
+    }
+  },
+  "paired_label_accuracy": {
+    "complete_pairs": 0,
+    "c_correct_puzzle_wrong": 0,
+    "puzzle_correct_c_wrong": 0,
+    "mcnemar_exact_two_sided_p": 1.0
+  },
+  "classification_counts": {
+    "unscored_no_ground_truth": 24
+  }
+}

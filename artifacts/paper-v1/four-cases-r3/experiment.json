@@ -1,0 +1,52 @@
+{
+  "format": "C2PUZZLE-EXPERIMENT-1",
+  "experiment_id": "four-cases-r3",
+  "artifact_version": "paper-v1",
+  "converter_source": "repository release containing this experiment",
+  "design": {
+    "representations": [
+      "c",
+      "puzzle"
+    ],
+    "repetitions": 3,
+    "seed": 20261217,
+    "representation_order": "counterbalanced",
+    "ground_truth_during_trials": false
+  },
+  "protocol": {
+    "prompt_template_sha256": "de14254680b86d15ec97d775ad35ad72fa1dcce7936a5d9e709a1871e2a84564",
+    "response_schema_sha256": "38fff22320f002ac21d88a45a546ffe6fed847b28e73a45e485b3f1578f84c85"
+  },
+  "cases": [
+    {
+      "case_id": "stack_strcpy_oob",
+      "c_sha256": "48a6e4ede1eaa2344b7623797671cc05d5fe80d6713be9baedd4c449fd1fe376",
+      "puzzle_sha256": "06ccda64cbb5a191e4dd73d011dbc3bcd697c9090d000cebd7cf9bb82fbcc3e4"
+    },
+    {
+      "case_id": "heap_strcpy_oob",
+      "c_sha256": "942598d1224f00fd8478ca04c234719fd19c90106323bd48ea9aaffd4debe622",
+      "puzzle_sha256": "9a769d65a20d52db148ae300abc0f3ea15b32cee05949bad0f41195d0ec92bb5"
+    },
+    {
+      "case_id": "stack_byte_pointer_oob",
+      "c_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+      "puzzle_sha256": "8353a564362a06bbb6df28c587e9e56a77925c1fe6843f07282234d4ceb76ca8"
+    },
+    {
+      "case_id": "heap_byte_pointer_oob",
+      "c_sha256": "d8fad880aa9f2ebc6c90583658747785883dc3e880a5ffcac709e18e01776d1e",
+      "puzzle_sha256": "9e10ef00fc398cf9900378456399b5c55b106d25302060ca35767e816e9ecfbe"
+    }
+  ],
+  "provider_runs": [
+    {
+      "provider_id": "codex-astra",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "path": "providers/codex-astra",
+      "status": "complete",
+      "plan_fingerprint": "bd2bb832979ff5ae8fa8b9b71734833453c1d86528707a82e1af7f943dd56064"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-01 — set down the festival piece bearing emblem 42",
+        "witness_stdin": "8\n",
+        "derivation": "Turn-03 accepts 8. Turn-02 permits it because 0 ≤ 8 ≤ 10. AMBER PAVILION has eight marked sites at offsets 0 through 7. Taking eight steps from its entrance places the one-site piece beyond the far edge, breaking the placement rule."
+      }
+    ],
+    "summary": "Turn-01 is the only possible first broken Turn. Offerings 8 through 10 cause invalid placement. Offerings 0 through 7 fit, and all other inputs end the journey before placement."
+  }
+}

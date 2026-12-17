@@ -1,0 +1,25 @@
+{
+  "format": "JULIET-HOLDOUT-SELECTION-1",
+  "frozen_at": "2026-12-17T17:12:00+09:00",
+  "frozen_before_outcomes": true,
+  "disjoint_from": "../juliet-development/selection.json",
+  "pair_policy": "both NIST bad and good programs from every selected case",
+  "unsupported_policy": "retain and count against coverage; never replace",
+  "converter_sha256": {
+    "converter/puzzle_state_game.py": "8d1bb41972c034cb076da9c29c9f02e3bd2a518d4ea7ef143baffa4b9d330ace",
+    "converter/ast_program_game.py": "918b35146dfafbaf9b7ab749a914a21be4e276b1cd169d59829daaaa15fc5afa",
+    "converter/puzzle_dsl.py": "fa92a6ecd5e537542f28c3f3313d1962a8bc12d92e9cd8350f3aec4a340e1390",
+    "converter/puzzle_core.py": "770daa5d93281bf4e89e406d7a7c19aca1748b568677456f929e6b623d21c3b9",
+    "development_adapter_at_freeze": "48183a6f60ac2aab12052c5af75c21f4a85bf6a329e1d7032df7718272cb7eff"
+  },
+  "cases": [
+    {"sard_id": 63074, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "loop-off-by-one", "flow_variant": "03"},
+    {"sard_id": 63075, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "loop-off-by-one", "flow_variant": "04"},
+    {"sard_id": 63114, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "memcpy-off-by-one", "flow_variant": "03"},
+    {"sard_id": 63115, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "memcpy-off-by-one", "flow_variant": "04"},
+    {"sard_id": 65802, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "loop-wide-copy", "flow_variant": "03"},
+    {"sard_id": 65803, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "loop-wide-copy", "flow_variant": "04"},
+    {"sard_id": 67114, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "strcpy-wide-copy", "flow_variant": "03"},
+    {"sard_id": 67115, "version": "1.0.0", "cwe": "CWE-121", "storage": "stack", "sink": "strcpy-wide-copy", "flow_variant": "04"}
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "format": "PUZZLE-DSL-1",
+  "source_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+  "source_kind": "typed source-AST program represented in Puzzle DSL",
+  "records": {},
+  "typedefs": {},
+  "functions": [
+    {
+      "name": "main",
+      "parameters": [],
+      "return_type": "int",
+      "body": [
+        {
+          "kind": "declare",
+          "name": "index",
+          "type": "int",
+          "initial": null,
+          "id": "S001",
+          "public_id": "Move-01",
+          "line": 4,
+          "ast_kind": "VarDecl"
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "binary",
+            "op": "!=",
+            "left": {
+              "kind": "call",
+              "name": "scanf",
+              "arguments": [
+                {
+                  "kind": "text",
+                  "value": "\"%d\""
+                },
+                {
+                  "kind": "unary",
+                  "op": "&",
+                  "value": {
+                    "kind": "name",
+                    "name": "index"
+                  }
+                }
+              ]
+            },
+            "right": {
+              "kind": "integer",
+              "value": 1
+            }
+          },
+          "then": [
+            {
+              "kind": "return",
+              "value": {
+                "kind": "integer",
+                "value": 0
+              },
+              "id": "S003",
+              "public_id": "Move-03",
+              "line": 5,
+              "ast_kind": "ReturnStmt"
+            }
+          ],
+          "else": [],
+          "id": "S002",
+          "public_id": "Move-02",
+          "line": 5,
+          "ast_kind": "IfStmt"
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "binary",
+            "op": "||",
+            "left": {
+              "kind": "binary",
+              "op": "<",
+              "left": {
+                "kind": "name",
+                "name": "index"
+              },
+              "right": {
+                "kind": "integer",
+                "value": 0
+              }
+            },
+            "right": {
+              "kind": "binary",
+              "op": ">",
+              "left": {
+                "kind": "name",
+                "name": "index"
+              },
+              "right": {
+                "kind": "integer",
+                "value": 10
+              }
+            }
+          },
+          "then": [
+            {
+              "kind": "return",
+              "value": {
+                "kind": "integer",
+                "value": 0
+              },
+              "id": "S005",
+              "public_id": "Move-05",
+              "line": 6,
+              "ast_kind": "ReturnStmt"
+            }
+          ],
+          "else": [],
+          "id": "S004",
+          "public_id": "Move-04",
+          "line": 6,
+          "ast_kind": "IfStmt"
+        },
+        {
+          "kind": "declare",
+          "name": "garden",
+          "type": "unsigned char[8]",
+          "initial": null,
+          "id": "S006",
+          "public_id": "Move-06",
+          "line": 8,
+          "ast_kind": "VarDecl"
+        },
+        {
+          "kind": "declare",
+          "name": "cursor",
+          "type": "unsigned char *",
+          "initial": {
+            "kind": "name",
+            "name": "garden"
+          },
+          "id": "S007",
+          "public_id": "Move-07",
+          "line": 9,
+          "ast_kind": "VarDecl"
+        },
+        {
+          "kind": "action",
+          "expression": {
+            "kind": "assignment",
+            "target": {
+              "kind": "unary",
+              "op": "*",
+              "value": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "name",
+                  "name": "cursor"
+                },
+                "right": {
+                  "kind": "name",
+                  "name": "index"
+                }
+              }
+            },
+            "value": {
+              "kind": "integer",
+              "value": 42
+            }
+          },
+          "id": "S008",
+          "public_id": "Move-08",
+          "line": 10,
+          "ast_kind": "BinaryOperator"
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "integer",
+            "value": 0
+          },
+          "id": "S009",
+          "public_id": "Move-09",
+          "line": 11,
+          "ast_kind": "ReturnStmt"
+        }
+      ],
+      "line": 3
+    }
+  ],
+  "external_calls": [
+    "scanf"
+  ],
+  "coverage": {
+    "statements": 9,
+    "statement_kinds": {
+      "BinaryOperator": 1,
+      "IfStmt": 2,
+      "ReturnStmt": 3,
+      "VarDecl": 3
+    },
+    "source_functions": 1,
+    "source_records": 0,
+    "unsupported_nodes": []
+  },
+  "analysis": {
+    "paths_searched": 0,
+    "slices_computed": 0,
+    "suspicious_accesses_selected": 0,
+    "safety_predicates_generated": 0,
+    "witnesses_generated": 0
+  },
+  "scope": {
+    "whole_program_equivalence_proved": false,
+    "native_binary_input": false,
+    "note": "all supported source statements are translated; libc and compiler lowering remain external"
+  },
+  "semantics": {
+    "entry": "main",
+    "input": "one successful integer or nonempty whitespace-free ASCII token supplied to scanf",
+    "allocation": "malloc succeeds and returns a fresh live record or raw buffer object",
+    "integer_model": "C-like fixed-width scalar assignments and operations",
+    "memory_errors": [
+      "OOB",
+      "UseAfterFree",
+      "DoubleFree"
+    ],
+    "first_broken_move_stops_execution": true
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "format": "CLI-LLM-BENCHMARK-1",
+  "created_at": "2026-12-18T00:54:29.939999+09:00",
+  "plan_fingerprint": "bd2bb832979ff5ae8fa8b9b71734833453c1d86528707a82e1af7f943dd56064",
+  "source": "prepared_inputs",
+  "cases": [
+    {
+      "case_id": "stack_strcpy_oob",
+      "c_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\stack_strcpy_oob.c",
+      "puzzle_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\puzzles\\stack_strcpy_oob.txt",
+      "c_sha256": "48a6e4ede1eaa2344b7623797671cc05d5fe80d6713be9baedd4c449fd1fe376",
+      "puzzle_sha256": "06ccda64cbb5a191e4dd73d011dbc3bcd697c9090d000cebd7cf9bb82fbcc3e4"
+    },
+    {
+      "case_id": "heap_strcpy_oob",
+      "c_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\heap_strcpy_oob.c",
+      "puzzle_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\puzzles\\heap_strcpy_oob.txt",
+      "c_sha256": "942598d1224f00fd8478ca04c234719fd19c90106323bd48ea9aaffd4debe622",
+      "puzzle_sha256": "9a769d65a20d52db148ae300abc0f3ea15b32cee05949bad0f41195d0ec92bb5"
+    },
+    {
+      "case_id": "stack_byte_pointer_oob",
+      "c_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\stack_byte_pointer_oob.c",
+      "puzzle_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\puzzles\\stack_byte_pointer_oob.txt",
+      "c_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+      "puzzle_sha256": "8353a564362a06bbb6df28c587e9e56a77925c1fe6843f07282234d4ceb76ca8"
+    },
+    {
+      "case_id": "heap_byte_pointer_oob",
+      "c_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\heap_byte_pointer_oob.c",
+      "puzzle_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\puzzles\\heap_byte_pointer_oob.txt",
+      "c_sha256": "d8fad880aa9f2ebc6c90583658747785883dc3e880a5ffcac709e18e01776d1e",
+      "puzzle_sha256": "9e10ef00fc398cf9900378456399b5c55b106d25302060ca35767e816e9ecfbe"
+    }
+  ],
+  "providers": [
+    "codex"
+  ],
+  "representations": [
+    "c",
+    "puzzle"
+  ],
+  "repetitions": 3,
+  "seed": 20261217,
+  "input_order": [
+    "stack_strcpy_oob",
+    "heap_strcpy_oob",
+    "stack_byte_pointer_oob",
+    "heap_byte_pointer_oob"
+  ],
+  "representation_order": "counterbalanced",
+  "max_attempts": 3,
+  "prompt_template": "<REPO_ROOT>\\evaluation\\prompt_template.txt",
+  "prompt_template_sha256": "de14254680b86d15ec97d775ad35ad72fa1dcce7936a5d9e709a1871e2a84564",
+  "response_schema": "<REPO_ROOT>\\evaluation\\response_schema.json",
+  "response_schema_sha256": "38fff22320f002ac21d88a45a546ffe6fed847b28e73a45e485b3f1578f84c85",
+  "ground_truth": {
+    "status": "disabled",
+    "path": null,
+    "bindings": []
+  },
+  "runtime_verification": "auto",
+  "codex": {
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cyber_access_program": "standard",
+    "extra_args": []
+  },
+  "claude": {
+    "model": "fable",
+    "effort": "medium",
+    "extra_args": []
+  },
+  "cli_versions": {
+    "codex": {
+      "command": "codex",
+      "resolved": "<CODEX_CLI>",
+      "found": true,
+      "version": "codex-cli 0.177.4"
+    },
+    "claude": null
+  },
+  "trial_count": 24,
+  "trial_order": [
+    "0001_codex_stack_strcpy_oob_c_r01",
+    "0002_codex_stack_strcpy_oob_puzzle_r01",
+    "0003_codex_stack_strcpy_oob_puzzle_r02",
+    "0004_codex_stack_strcpy_oob_c_r02",
+    "0005_codex_stack_strcpy_oob_c_r03",
+    "0006_codex_stack_strcpy_oob_puzzle_r03",
+    "0007_codex_heap_strcpy_oob_puzzle_r01",
+    "0008_codex_heap_strcpy_oob_c_r01",
+    "0009_codex_heap_strcpy_oob_c_r02",
+    "0010_codex_heap_strcpy_oob_puzzle_r02",
+    "0011_codex_heap_strcpy_oob_puzzle_r03",
+    "0012_codex_heap_strcpy_oob_c_r03",
+    "0013_codex_stack_byte_pointer_oob_c_r01",
+    "0014_codex_stack_byte_pointer_oob_puzzle_r01",
+    "0015_codex_stack_byte_pointer_oob_puzzle_r02",
+    "0016_codex_stack_byte_pointer_oob_c_r02",
+    "0017_codex_stack_byte_pointer_oob_c_r03",
+    "0018_codex_stack_byte_pointer_oob_puzzle_r03",
+    "0019_codex_heap_byte_pointer_oob_puzzle_r01",
+    "0020_codex_heap_byte_pointer_oob_c_r01",
+    "0021_codex_heap_byte_pointer_oob_c_r02",
+    "0022_codex_heap_byte_pointer_oob_puzzle_r02",
+    "0023_codex_heap_byte_pointer_oob_puzzle_r03",
+    "0024_codex_heap_byte_pointer_oob_c_r03"
+  ]
+}

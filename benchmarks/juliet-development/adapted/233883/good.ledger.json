@@ -1,0 +1,31 @@
+{
+  "sard_id": 233883,
+  "label": "good",
+  "upstream_source": "upstream/233883/CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cpy_01.c",
+  "upstream_sha256": "b0e0e5b527b88745d56a22fde515c8113a719ef82728d060a5b10e89cb017e0f",
+  "adapted_sha256": "c67d840c1fc2a4f30e07a346797c5a48caf16822992dc67bff1da7faf8a15f6b",
+  "entry": "CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cpy_01_good",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "good"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "isolated_exit_to_return",
+      "count": 1
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 1
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

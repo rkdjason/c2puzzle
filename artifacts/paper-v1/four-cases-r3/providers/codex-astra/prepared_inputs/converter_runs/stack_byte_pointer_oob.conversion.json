@@ -1,0 +1,20 @@
+{
+  "case_id": "stack_byte_pointer_oob",
+  "command": [
+    "<PYTHON>",
+    "<REPO_ROOT>\\converter\\run.py",
+    "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\stack_byte_pointer_oob.c",
+    "--presentation",
+    "disclosed-scrolls",
+    "--quest-mode",
+    "all",
+    "--output-dir",
+    "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\converter_runs\\stack_byte_pointer_oob",
+    "--clang",
+    "<CLANG>"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.42898090003291145,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"public_file\": \"<REPO_ROOT>\\\\evaluation\\\\results\\\\four-cases-r3\\\\prepared_inputs\\\\converter_runs\\\\stack_byte_pointer_oob\\\\public\\\\complete_rulebook.txt\",\n  \"format\": \"STATE-TRANSITION-GAME-1\",\n  \"source_format\": \"PUZZLE-DSL-1\",\n  \"source_sha256\": \"d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5\",\n  \"source_statements\": 9,\n  \"public_phases\": 3,\n  \"aggregation_ratio\": 3.0,\n  \"many_to_one_phases\": 3,\n  \"presentation_style\": \"disclosed-scrolls\",\n  \"presentation_layout\": \"shuffled\",\n  \"layout_seed\": 20261217,\n  \"phase_labels_permuted\": true,\n  \"scroll_definitions_shuffled\": true,\n  \"public_surface_normalization\": {\n    \"enabled\": true,\n    \"constant_branches_folded\": 0,\n    \"copy_loops_aggregated\": 0,\n    \"neutral_returns_abstracted\": 3,\n    \"static_lengths_resolved\": 0\n  },\n  \"public_semantic_projection\": {\n    \"base_dsl_core_semantics\": \"unchanged\",\n    \"integer_profile_mode\": \"range-proved-ordinary-numbers\",\n    \"emitted_features\": [\n      \"ordered_condition\"\n    ],\n    \"ordered_conditions_rendered_as_paths\": true,\n    \"nonnegative_masks_rendered_as_circular_trails\": false,\n    \"nonnegative_right_shifts_rendered_as_division\": false\n  },\n  \"literal_source_identifiers_public\": false,\n  \"paths_searched\": 0,\n  \"slices_computed\": 0,\n  \"witnesses_generated\": 0,\n  \"quest_mode\": \"all\",\n  \"public_sha256\": \"8353a564362a06bbb6df28c587e9e56a77925c1fe6843f07282234d4ceb76ca8\"\n}\n",
+  "stderr": ""
+}

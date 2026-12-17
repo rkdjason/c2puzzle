@@ -1,0 +1,44 @@
+{
+  "sard_id": 63112,
+  "label": "bad",
+  "upstream_source": "upstream/63112/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_01.c",
+  "upstream_sha256": "0e37c9353898f3fac590632edc7ce471cca1e5936353ad686346df88a56f46e2",
+  "adapted_sha256": "c439d6cca03c71a1977b7f5e4139372a1254da6ab605a535ff983704ef437cf6",
+  "entry": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_01_bad",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "bad"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataBadBuffer",
+      "original": "char * dataBadBuffer = (char *)ALLOCA((10)*sizeof(char));",
+      "replacement": "char dataBadBuffer[(10)];"
+    },
+    {
+      "rule": "constant_alloca_to_local_array",
+      "variable": "dataGoodBuffer",
+      "original": "char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));",
+      "replacement": "char dataGoodBuffer[(10+1)];"
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "source",
+      "initializer": "SRC_STRING"
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 1
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}

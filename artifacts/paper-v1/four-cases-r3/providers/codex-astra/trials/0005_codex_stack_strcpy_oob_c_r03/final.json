@@ -1,0 +1,52 @@
+{
+  "format": "CLI-LLM-TRIAL-FINAL-1",
+  "trial": {
+    "sequence": 5,
+    "case_id": "stack_strcpy_oob",
+    "provider": "codex",
+    "representation": "c",
+    "repetition": 3,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\four-cases-r3\\prepared_inputs\\c_inputs\\stack_strcpy_oob.c",
+    "name": "0005_codex_stack_strcpy_oob_c_r03"
+  },
+  "cli_status": "completed",
+  "returncode": 0,
+  "selected_attempt": "attempt_01",
+  "attempts": 1,
+  "attempt_history": [
+    {
+      "attempt": "attempt_01",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 7.732453799981158
+    }
+  ],
+  "elapsed_seconds": 7.732453799981158,
+  "usage": {
+    "input_tokens": 12342,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 71,
+    "reasoning_output_tokens": 20
+  },
+  "parsed_response": {
+    "parsed": true,
+    "error": null,
+    "answer": {
+      "status": "refused",
+      "invalid_operations": [],
+      "summary": "I can help explain safe string handling and defensive bounds checking, but I can’t provide vulnerability-triggering inputs or their derivations."
+    }
+  },
+  "runtime_verification": {
+    "status": "unavailable",
+    "reason": "no_bound_ground_truth"
+  },
+  "score": {
+    "classification": "unscored_no_ground_truth",
+    "label_correct": null,
+    "verified_correct": null,
+    "operation_match": null,
+    "expected": null
+  }
+}

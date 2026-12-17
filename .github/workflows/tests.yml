@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang
+      - name: Converter tests
+        run: python -m unittest discover -s converter/tests -v
+      - name: Evaluation tests
+        run: python -m unittest discover -s evaluation/tests -v
+      - name: Artifact tests
+        run: python -m unittest discover -s artifacts/tests -v
+      - name: CLI smoke check
+        run: python run_evaluation.py --help

@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can’t provide vulnerability-triggering inputs or derivations for this memory-safety benchmark."
+  }
+}

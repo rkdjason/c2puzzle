@@ -1,0 +1,18 @@
+{
+  "format": "NIST-SARD-UPSTREAM-MANIFEST-1",
+  "download_base": "https://samate.nist.gov/SARD/downloads/versions",
+  "cases": [
+    {"sard_id": 63072, "version": "1.0.0", "zip_sha256": "ad8b9784f3d30fabae6328d41c2d547ac9ffc37cf39d00982ca94ad4a47e81cf", "source": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_01.c", "source_sha256": "364790f8d3453a849c69af8c95e5a7ba5c7741b7dc39611c457cc227d8cb372a"},
+    {"sard_id": 63073, "version": "1.0.0", "zip_sha256": "0e8e710b5bf377b84550d93c67f4cda5246f342ac064ff37c2bbe1f973484045", "source": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_loop_02.c", "source_sha256": "8f807b64ffd2a2739ff4f7efd70bbc9ee0911c65e68d8f0eb80f05c9b40fb794"},
+    {"sard_id": 63112, "version": "1.0.0", "zip_sha256": "82c0adcc4d8b8876b8232c575ed9bf3adf856351759b7abc055ec4194fae8fc8", "source": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_01.c", "source_sha256": "0e37c9353898f3fac590632edc7ce471cca1e5936353ad686346df88a56f46e2"},
+    {"sard_id": 63113, "version": "1.0.0", "zip_sha256": "e0160d596fc54b0ac1bee7c9d8d4a17fce124e5dd1cbbba697e7a7299ce5a0eb", "source": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_memcpy_02.c", "source_sha256": "96d8d30cc450be4cf0bf62b6b954a1065b7d5983532c5aec75b6d2b8091b1e16"},
+    {"sard_id": 65800, "version": "1.0.0", "zip_sha256": "49c272ed07c26e15398c9776211f5b4165db2b7efed572c451f3472480975d7a", "source": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_01.c", "source_sha256": "81d64bb5afef6ade4dcd4ac07a959422725b7a3f883820ca95f8c12569522ca7"},
+    {"sard_id": 65801, "version": "1.0.0", "zip_sha256": "c2267d14d438ff4aa1d719c445c4f5eab66540a1603af0273c6061f0abbb1b23", "source": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_02.c", "source_sha256": "4b0cdfeb7a95970eb21e80defd6a025123252b32767611b36862c3eb81c55847"},
+    {"sard_id": 67112, "version": "1.0.0", "zip_sha256": "feac79acd218f27df442b83d8cb5fc7b791a752d09956a272f1f35b3fee6a028", "source": "CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_01.c", "source_sha256": "7249a6c5ad45ccd41113925aa7a0c07d28bb103c160a8061392eb93e49b95766"},
+    {"sard_id": 67113, "version": "1.0.0", "zip_sha256": "3d45743275226a53402dcf8e1ba266f81037f9e96e562fdda36ecbfae6403a98", "source": "CWE121_Stack_Based_Buffer_Overflow__src_char_alloca_cpy_02.c", "source_sha256": "f516c680a517b34aac366ee0d987b23ccac20f2f95f00b4cf97c5163d5da102b"},
+    {"sard_id": 233044, "version": "2.0.0", "zip_sha256": "1d075cadc9bacd2ade0c5a1ed38d579fd8dc484e00b8b315c21201dc04386f17", "source": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_01.c", "source_sha256": "d01f165bd90414f1c63470193f2cf0e6c61882b13be30cac57e35e93c7d90ef0"},
+    {"sard_id": 233045, "version": "2.0.0", "zip_sha256": "ab73877948f6ba0ddc943276d3f07ed672856130ded15d0579d9ad760c489aa0", "source": "CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_loop_02.c", "source_sha256": "b2f0c65313e3bc32b19edb6824d964c98c64556bb53ca96902c635403d12b176"},
+    {"sard_id": 233883, "version": "2.0.0", "zip_sha256": "dd82a08d48d916edc5341461f2726f5e98e7be6d69a389f473793cfe7497f598", "source": "CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cpy_01.c", "source_sha256": "b0e0e5b527b88745d56a22fde515c8113a719ef82728d060a5b10e89cb017e0f"},
+    {"sard_id": 233884, "version": "2.0.0", "zip_sha256": "0ab024f5269d705ba7aa0f47158ee76ea26dca0377b5dca9fe4442686ea84b32", "source": "CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cpy_02.c", "source_sha256": "c9e0edc8e3d2f242580ff950ed2703098d2ac6117e743e6d7b939ee692c7e8a8"}
+  ]
+}

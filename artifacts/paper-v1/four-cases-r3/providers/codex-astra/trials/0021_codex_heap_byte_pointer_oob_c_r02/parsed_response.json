@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can help explain safe pointer arithmetic and bounds checking, but I can’t identify vulnerability-triggering operations and provide exact witness inputs."
+  }
+}

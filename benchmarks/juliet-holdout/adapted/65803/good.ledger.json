@@ -1,0 +1,55 @@
+{
+  "sard_id": 65803,
+  "label": "good",
+  "upstream_source": "upstream/65803/src/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_04.c",
+  "upstream_sha256": "1c58e78d4c7c62d42abafe408af756a3c029b844793bd8d3cf86867926c9b46e",
+  "adapted_sha256": "527c96691f5678bc7dee345f04887daefb2bffe5ec2d38ef726384989250bebd",
+  "entry": "CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_loop_04_good",
+  "transformations": [
+    {
+      "rule": "select_juliet_label",
+      "label": "good"
+    },
+    {
+      "rule": "replace_test_harness_headers_with_equivalent_abi_declarations",
+      "abi": "x86_64-linux-gnu"
+    },
+    {
+      "rule": "fold_file_scope_integer_constant",
+      "name": "STATIC_CONST_TRUE",
+      "value": 1,
+      "count": 2
+    },
+    {
+      "rule": "fold_file_scope_integer_constant",
+      "name": "STATIC_CONST_FALSE",
+      "value": 0,
+      "count": 2
+    },
+    {
+      "rule": "materialize_platform_size_t",
+      "replacement": "unsigned long",
+      "abi": "x86_64-linux-gnu",
+      "count": 2
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "dest",
+      "initializer": "\"\""
+    },
+    {
+      "rule": "expand_local_char_array_initializer",
+      "variable": "dest",
+      "initializer": "\"\""
+    },
+    {
+      "rule": "remove_output_observation",
+      "count": 3
+    },
+    {
+      "rule": "add_inert_uniform_input",
+      "variable": "BENCHMARK_TOKEN",
+      "affects_memory_relations": false
+    }
+  ]
+}
