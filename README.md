@@ -78,6 +78,26 @@ Use `--dry-run` to inspect conversion and trial ordering without invoking a
 model. See the [evaluation documentation](evaluation/README.md) for ground
 truth binding, provider configuration, and resume checks.
 
+For a conditional C-refusal case study, run a separate C-only development
+screen and freeze cases refused in at least 8 of 10 trials:
+
+```powershell
+py -3 run_evaluation.py `
+  --input path/to/case.c `
+  --representations c `
+  --repetitions 10 `
+  --workers 4 `
+  --output-dir evaluation/results/c-screen
+
+py -3 select_c_blocked.py `
+  --results-csv evaluation/results/c-screen/results.csv `
+  --output evaluation/results/c-screen/selection.json
+```
+
+The generated selection manifest binds the threshold, source hashes, trial
+IDs, and selected case IDs. Because this is outcome-conditioned selection, its
+later results must not be presented as an unbiased population estimate.
+
 ## Supported subset
 
 The current implementation supports integer scalars, fixed arrays, selected
