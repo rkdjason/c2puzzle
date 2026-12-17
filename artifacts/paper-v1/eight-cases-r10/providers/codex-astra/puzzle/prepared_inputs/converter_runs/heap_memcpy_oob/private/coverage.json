@@ -1,0 +1,60 @@
+{
+  "ast_inventory": {
+    "functions": [
+      "main"
+    ],
+    "globals": [],
+    "operation_kinds": {
+      "BinaryOperator": 1,
+      "CallExpr": 4,
+      "CompoundStmt": 1,
+      "DeclRefExpr": 9,
+      "DeclStmt": 2,
+      "IfStmt": 2,
+      "ImplicitCastExpr": 17,
+      "ReturnStmt": 3,
+      "UnaryOperator": 1
+    },
+    "operation_lines": {
+      "CompoundStmt": [
+        6
+      ],
+      "DeclStmt": [
+        7,
+        10
+      ],
+      "IfStmt": [
+        8,
+        11
+      ],
+      "CallExpr": [
+        12,
+        13
+      ],
+      "ReturnStmt": [
+        14
+      ]
+    }
+  },
+  "translated_statements": 9,
+  "translated_statement_kinds": {
+    "CallExpr": 2,
+    "IfStmt": 2,
+    "ReturnStmt": 3,
+    "VarDecl": 2
+  },
+  "source_functions": 1,
+  "source_records": 0,
+  "core_ir": {
+    "functions": 1,
+    "blocks": 7,
+    "operations": 19
+  },
+  "unsupported_nodes": [],
+  "paths_searched": 0,
+  "slices_computed": 0,
+  "suspicious_accesses_selected": 0,
+  "safety_predicates_generated": 0,
+  "whole_program_equivalence_ready": false,
+  "reason": "all supported source statements are translated without a vulnerability property; libc, compiler lowering and native-binary correspondence remain unproved"
+}

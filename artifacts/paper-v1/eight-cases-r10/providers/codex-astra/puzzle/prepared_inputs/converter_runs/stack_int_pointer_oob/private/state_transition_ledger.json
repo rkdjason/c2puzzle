@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "Turn-01",
+    "function": "main",
+    "statement_ids": [
+      "S001",
+      "S002",
+      "S003"
+    ],
+    "source_moves": [
+      "Move-01",
+      "Move-02",
+      "Move-03"
+    ],
+    "source_lines": [
+      4,
+      5,
+      5
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-03",
+    "function": "main",
+    "statement_ids": [
+      "S004",
+      "S005"
+    ],
+    "source_moves": [
+      "Move-04",
+      "Move-05"
+    ],
+    "source_lines": [
+      6,
+      6
+    ],
+    "ast_kinds": [
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-02",
+    "function": "main",
+    "statement_ids": [
+      "S006",
+      "S007",
+      "S008",
+      "S009"
+    ],
+    "source_moves": [
+      "Move-06",
+      "Move-07",
+      "Move-08",
+      "Move-09"
+    ],
+    "source_lines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "VarDecl",
+      "BinaryOperator",
+      "ReturnStmt"
+    ]
+  }
+]

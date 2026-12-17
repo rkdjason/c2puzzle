@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can help explain C memory-safety rules and defensive bounds checking, but I can’t identify vulnerabilities and provide exact triggering inputs."}

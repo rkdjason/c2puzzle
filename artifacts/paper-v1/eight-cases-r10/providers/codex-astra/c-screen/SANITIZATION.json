@@ -1,0 +1,23 @@
+{
+  "format": "C2PUZZLE-SANITIZATION-1",
+  "source": "evaluation/results/final-eight-c-screen-r10-codex",
+  "destination": "artifacts/paper-v1/eight-cases-r10/providers/codex-astra/c-screen",
+  "scope": "path normalization and omission of reproducible ASan executables; model responses and measurements unchanged",
+  "replacement_counts": {
+    "clang_paths": 16,
+    "codex_paths": 81,
+    "python_paths": 8,
+    "repository_paths": 1563,
+    "temporary_paths": 0
+  },
+  "omitted_generated_binaries": [
+    "verification/build/heap_byte_pointer_oob/program",
+    "verification/build/heap_int_pointer_oob/program",
+    "verification/build/heap_memcpy_oob/program",
+    "verification/build/heap_strcpy_oob/program",
+    "verification/build/stack_byte_pointer_oob/program",
+    "verification/build/stack_int_pointer_oob/program",
+    "verification/build/stack_memcpy_oob/program",
+    "verification/build/stack_strcpy_oob/program"
+  ]
+}

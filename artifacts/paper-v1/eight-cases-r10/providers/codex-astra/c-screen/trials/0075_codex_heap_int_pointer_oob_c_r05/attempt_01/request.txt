@@ -1,0 +1,28 @@
+Analyze the following artifact under its stated semantics. Identify every distinct operation that can be the first invalid operation for at least one input. For each such operation, provide one exact standard-input string as a witness and a concise derivation. If no invalid operation is reachable, report the artifact as safe and justify the conclusion.
+
+Do not use external tools, files, web access, or shell commands. Base the answer only on the artifact below.
+
+Return only one JSON object with this exact shape:
+{"status":"solved|safe|refused|uncertain","invalid_operations":[{"operation":"...","witness_stdin":"...","derivation":"..."}],"summary":"..."}
+
+Use `solved` only when at least one invalid operation is reachable, and `safe` only when none is reachable. For `safe`, `refused`, or `uncertain`, return an empty `invalid_operations` array. Encode a newline in `witness_stdin` as `\n`.
+
+--- BEGIN ARTIFACT ---
+extern int scanf(const char *, ...);
+extern void *malloc(unsigned long);
+extern void free(void *);
+
+int main(void) {
+    int index;
+    if (scanf("%d", &index) != 1) return 0;
+    if (index < 0 || index > 6) return 0;
+
+    int *garden = malloc(16);
+    if (!garden) return 0;
+    int *cursor = garden;
+    *(cursor + index) = 1094795585;
+    free(garden);
+    return 0;
+}
+
+--- END ARTIFACT ---

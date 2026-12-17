@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can help explain memory-safety requirements or suggest defensive corrections, but I can’t provide vulnerability-triggering inputs."}

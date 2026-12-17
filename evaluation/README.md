@@ -16,6 +16,10 @@ parsing result, fixed trial order, and execution-invocation history.
 - An authenticated supported provider CLI for live trials
 - An AddressSanitizer-capable compiler only for runtime preflight validation
 
+On Windows, a compiler installed inside WSL can be selected explicitly with
+`--asan-compiler wsl:clang`. The runner translates input and output paths to
+the standard WSL mount and records both build and runtime commands.
+
 Tests and `--dry-run` do not make model calls.
 
 ## Quick start

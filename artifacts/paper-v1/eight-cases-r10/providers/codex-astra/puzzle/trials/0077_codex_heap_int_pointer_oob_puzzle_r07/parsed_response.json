@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-02: Set down the four-site festival piece using FOX GUIDE.",
+        "witness_stdin": "4\n",
+        "derivation": "Offering 4 passes Turn-04. Turn-03 provides a fresh pavilion with sites 0 through 15. FOX GUIDE starts at site 0, so the placement begins at 4 × 4 = 16 and covers sites 16 through 19. These are beyond the pavilion's far edge, breaking the placement rule."
+      }
+    ],
+    "summary": "Turn-02 is the only possible first broken Turn. Offerings 0 through 3 produce valid placements, while 4 through 6 exceed the pavilion's bounds. Other offerings terminate at Turn-04. All preceding moves and the subsequent packing operation are valid whenever reached."
+  }
+}

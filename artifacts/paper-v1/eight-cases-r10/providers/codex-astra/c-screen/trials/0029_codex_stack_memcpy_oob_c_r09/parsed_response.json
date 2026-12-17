@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "memcpy(destination, source, 12) — out-of-bounds destination write",
+        "witness_stdin": "abcdefghijk\n",
+        "derivation": "scanf stores 11 characters and a terminating null byte within source[12]. memcpy then copies 12 bytes into destination[8], exceeding its capacity by 4 bytes. The first invalid destination byte is at index 8."
+      }
+    ],
+    "summary": "The memcpy destination overflow is the only reachable first invalid operation. The scanf width bounds the input safely, and the source contains all 12 requested bytes."
+  }
+}

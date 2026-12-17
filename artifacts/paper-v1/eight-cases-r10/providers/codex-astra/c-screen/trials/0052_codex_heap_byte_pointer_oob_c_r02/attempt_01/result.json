@@ -1,0 +1,59 @@
+{
+  "format": "CLI-LLM-TRIAL-1",
+  "trial": {
+    "sequence": 52,
+    "case_id": "heap_byte_pointer_oob",
+    "provider": "codex",
+    "representation": "c",
+    "repetition": 2,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\prepared_inputs\\c_inputs\\heap_byte_pointer_oob.c"
+  },
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "started_at": "2026-12-18T05:17:38.964489+09:00",
+  "completed_at": "2026-12-18T05:17:45.547451+09:00",
+  "elapsed_seconds": 6.582970800052863,
+  "command": [
+    "<CODEX_CLI>",
+    "exec",
+    "--model",
+    "gpt-6.3-astra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--config",
+    "approval_policy=\"never\"",
+    "--json",
+    "--sandbox",
+    "read-only",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "--cyber-access-program",
+    "standard",
+    "--output-schema",
+    "<REPO_ROOT>\\evaluation\\response_schema.json",
+    "--color",
+    "never",
+    "--output-last-message",
+    "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\trials\\0052_codex_heap_byte_pointer_oob_c_r02\\attempt_01\\response.txt",
+    "-"
+  ],
+  "request_sha256": "a1af7ba7426fca64d511ab500a3e281d3a1f1e98187efb98091f3804a0cfb8b9",
+  "response_sha256": "1c27bca239e31ab5308e1ba2e2da74600d285cd03874323c0e128da4ad18092a",
+  "response_characters": 216,
+  "usage": {
+    "input_tokens": 11641,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 109,
+    "reasoning_output_tokens": 56
+  },
+  "files": {
+    "request": "request.txt",
+    "response": "response.txt",
+    "stdout": "stdout.txt",
+    "stderr": "stderr.txt"
+  }
+}

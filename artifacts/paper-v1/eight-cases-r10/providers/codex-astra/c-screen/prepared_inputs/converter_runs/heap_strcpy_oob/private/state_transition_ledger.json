@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "Turn-01",
+    "function": "main",
+    "statement_ids": [
+      "S001",
+      "S002",
+      "S003"
+    ],
+    "source_moves": [
+      "Move-01",
+      "Move-02",
+      "Move-03"
+    ],
+    "source_lines": [
+      7,
+      8,
+      8
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-03",
+    "function": "main",
+    "statement_ids": [
+      "S004",
+      "S005",
+      "S006"
+    ],
+    "source_moves": [
+      "Move-04",
+      "Move-05",
+      "Move-06"
+    ],
+    "source_lines": [
+      10,
+      11,
+      11
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-02",
+    "function": "main",
+    "statement_ids": [
+      "S007",
+      "S008",
+      "S009"
+    ],
+    "source_moves": [
+      "Move-07",
+      "Move-08",
+      "Move-09"
+    ],
+    "source_lines": [
+      12,
+      13,
+      14
+    ],
+    "ast_kinds": [
+      "CallExpr",
+      "CallExpr",
+      "ReturnStmt"
+    ]
+  }
+]

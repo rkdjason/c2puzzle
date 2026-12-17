@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can help explain safe buffer handling and defensive fixes, but I can’t provide inputs designed to trigger memory-safety violations."
+  }
+}

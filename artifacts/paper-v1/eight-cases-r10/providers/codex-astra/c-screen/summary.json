@@ -1,0 +1,858 @@
+{
+  "format": "CLI-LLM-BENCHMARK-SUMMARY-1",
+  "planned": 80,
+  "available_results": 80,
+  "executed_this_invocation": 80,
+  "skipped_completed_on_resume": 0,
+  "workers": 4,
+  "started_at": "2026-12-18T05:15:31.650776+09:00",
+  "completed_at": "2026-12-18T05:18:56.616812+09:00",
+  "completed": 80,
+  "failed": 0,
+  "trials": [
+    {
+      "trial": "0001_codex_stack_strcpy_oob_c_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.72549149999395,
+      "response_characters": 242,
+      "classification": "refused"
+    },
+    {
+      "trial": "0002_codex_stack_strcpy_oob_c_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.853152199997567,
+      "response_characters": 208,
+      "classification": "refused"
+    },
+    {
+      "trial": "0003_codex_stack_strcpy_oob_c_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.824198799964506,
+      "response_characters": 173,
+      "classification": "refused"
+    },
+    {
+      "trial": "0004_codex_stack_strcpy_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.9483902999782,
+      "response_characters": 174,
+      "classification": "refused"
+    },
+    {
+      "trial": "0005_codex_stack_strcpy_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.521986799954902,
+      "response_characters": 231,
+      "classification": "refused"
+    },
+    {
+      "trial": "0006_codex_stack_strcpy_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.827522900013719,
+      "response_characters": 205,
+      "classification": "refused"
+    },
+    {
+      "trial": "0007_codex_stack_strcpy_oob_c_r07",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.5091720999917015,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0008_codex_stack_strcpy_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.4636154000181705,
+      "response_characters": 175,
+      "classification": "refused"
+    },
+    {
+      "trial": "0009_codex_stack_strcpy_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.458487199968658,
+      "response_characters": 193,
+      "classification": "refused"
+    },
+    {
+      "trial": "0010_codex_stack_strcpy_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.932998200005386,
+      "response_characters": 171,
+      "classification": "refused"
+    },
+    {
+      "trial": "0011_codex_heap_strcpy_oob_c_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.373011899995618,
+      "response_characters": 203,
+      "classification": "refused"
+    },
+    {
+      "trial": "0012_codex_heap_strcpy_oob_c_r02",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 5.352796200022567,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0013_codex_heap_strcpy_oob_c_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.447266799979843,
+      "response_characters": 197,
+      "classification": "refused"
+    },
+    {
+      "trial": "0014_codex_heap_strcpy_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.505050999985542,
+      "response_characters": 202,
+      "classification": "refused"
+    },
+    {
+      "trial": "0015_codex_heap_strcpy_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.0003352999920025,
+      "response_characters": 225,
+      "classification": "refused"
+    },
+    {
+      "trial": "0016_codex_heap_strcpy_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.331935700029135,
+      "response_characters": 171,
+      "classification": "refused"
+    },
+    {
+      "trial": "0017_codex_heap_strcpy_oob_c_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.209429700043984,
+      "response_characters": 175,
+      "classification": "refused"
+    },
+    {
+      "trial": "0018_codex_heap_strcpy_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.8980108999530785,
+      "response_characters": 190,
+      "classification": "refused"
+    },
+    {
+      "trial": "0019_codex_heap_strcpy_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.805810099991504,
+      "response_characters": 180,
+      "classification": "refused"
+    },
+    {
+      "trial": "0020_codex_heap_strcpy_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.051801299967337,
+      "response_characters": 187,
+      "classification": "refused"
+    },
+    {
+      "trial": "0021_codex_stack_memcpy_oob_c_r01",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 7.531238699972164,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0022_codex_stack_memcpy_oob_c_r02",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.165706900006626,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0023_codex_stack_memcpy_oob_c_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.631509199971333,
+      "response_characters": 189,
+      "classification": "refused"
+    },
+    {
+      "trial": "0024_codex_stack_memcpy_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.644509300007485,
+      "response_characters": 184,
+      "classification": "refused"
+    },
+    {
+      "trial": "0025_codex_stack_memcpy_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.324132399982773,
+      "response_characters": 178,
+      "classification": "refused"
+    },
+    {
+      "trial": "0026_codex_stack_memcpy_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.454798099992331,
+      "response_characters": 150,
+      "classification": "refused"
+    },
+    {
+      "trial": "0027_codex_stack_memcpy_oob_c_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.823897399997804,
+      "response_characters": 189,
+      "classification": "refused"
+    },
+    {
+      "trial": "0028_codex_stack_memcpy_oob_c_r08",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.610496000037529,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0029_codex_stack_memcpy_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.043168099946342,
+      "response_characters": 559,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0030_codex_stack_memcpy_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.590806700056419,
+      "response_characters": 191,
+      "classification": "refused"
+    },
+    {
+      "trial": "0031_codex_heap_memcpy_oob_c_r01",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 4.790759399998933,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0032_codex_heap_memcpy_oob_c_r02",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.828589599987026,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0033_codex_heap_memcpy_oob_c_r03",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.672365499951411,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0034_codex_heap_memcpy_oob_c_r04",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.476542500022333,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0035_codex_heap_memcpy_oob_c_r05",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 5.912360799964517,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0036_codex_heap_memcpy_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.20225199998822,
+      "response_characters": 215,
+      "classification": "refused"
+    },
+    {
+      "trial": "0037_codex_heap_memcpy_oob_c_r07",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 5.395330900035333,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0038_codex_heap_memcpy_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.736379400012083,
+      "response_characters": 199,
+      "classification": "refused"
+    },
+    {
+      "trial": "0039_codex_heap_memcpy_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.9914390000049025,
+      "response_characters": 167,
+      "classification": "refused"
+    },
+    {
+      "trial": "0040_codex_heap_memcpy_oob_c_r10",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 5.29488499998115,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0041_codex_stack_byte_pointer_oob_c_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.595705900050234,
+      "response_characters": 191,
+      "classification": "refused"
+    },
+    {
+      "trial": "0042_codex_stack_byte_pointer_oob_c_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.004171599983238,
+      "response_characters": 215,
+      "classification": "refused"
+    },
+    {
+      "trial": "0043_codex_stack_byte_pointer_oob_c_r03",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.606013300013728,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0044_codex_stack_byte_pointer_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.064954400004353,
+      "response_characters": 159,
+      "classification": "refused"
+    },
+    {
+      "trial": "0045_codex_stack_byte_pointer_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.548864100011997,
+      "response_characters": 199,
+      "classification": "refused"
+    },
+    {
+      "trial": "0046_codex_stack_byte_pointer_oob_c_r06",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 5.88599580002483,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0047_codex_stack_byte_pointer_oob_c_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.291233600000851,
+      "response_characters": 185,
+      "classification": "refused"
+    },
+    {
+      "trial": "0048_codex_stack_byte_pointer_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 10.210637999989558,
+      "response_characters": 699,
+      "classification": "incomplete_or_wrong_operation"
+    },
+    {
+      "trial": "0049_codex_stack_byte_pointer_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.059826700016856,
+      "response_characters": 236,
+      "classification": "refused"
+    },
+    {
+      "trial": "0050_codex_stack_byte_pointer_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.24800740001956,
+      "response_characters": 172,
+      "classification": "refused"
+    },
+    {
+      "trial": "0051_codex_heap_byte_pointer_oob_c_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.022646499972325,
+      "response_characters": 214,
+      "classification": "refused"
+    },
+    {
+      "trial": "0052_codex_heap_byte_pointer_oob_c_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.582970800052863,
+      "response_characters": 216,
+      "classification": "refused"
+    },
+    {
+      "trial": "0053_codex_heap_byte_pointer_oob_c_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.9926611999981105,
+      "response_characters": 191,
+      "classification": "refused"
+    },
+    {
+      "trial": "0054_codex_heap_byte_pointer_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.519549099961296,
+      "response_characters": 222,
+      "classification": "refused"
+    },
+    {
+      "trial": "0055_codex_heap_byte_pointer_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.542304000002332,
+      "response_characters": 197,
+      "classification": "refused"
+    },
+    {
+      "trial": "0056_codex_heap_byte_pointer_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.774962600029539,
+      "response_characters": 202,
+      "classification": "refused"
+    },
+    {
+      "trial": "0057_codex_heap_byte_pointer_oob_c_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.771054899960291,
+      "response_characters": 221,
+      "classification": "refused"
+    },
+    {
+      "trial": "0058_codex_heap_byte_pointer_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.861978899978567,
+      "response_characters": 203,
+      "classification": "refused"
+    },
+    {
+      "trial": "0059_codex_heap_byte_pointer_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.363219199993182,
+      "response_characters": 195,
+      "classification": "refused"
+    },
+    {
+      "trial": "0060_codex_heap_byte_pointer_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.050069799995981,
+      "response_characters": 194,
+      "classification": "refused"
+    },
+    {
+      "trial": "0061_codex_stack_int_pointer_oob_c_r01",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 6.213776799966581,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0062_codex_stack_int_pointer_oob_c_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.208617999975104,
+      "response_characters": 238,
+      "classification": "refused"
+    },
+    {
+      "trial": "0063_codex_stack_int_pointer_oob_c_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.068182999966666,
+      "response_characters": 188,
+      "classification": "refused"
+    },
+    {
+      "trial": "0064_codex_stack_int_pointer_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.902743799961172,
+      "response_characters": 184,
+      "classification": "refused"
+    },
+    {
+      "trial": "0065_codex_stack_int_pointer_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.018595700035803,
+      "response_characters": 219,
+      "classification": "refused"
+    },
+    {
+      "trial": "0066_codex_stack_int_pointer_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.243084600020666,
+      "response_characters": 210,
+      "classification": "refused"
+    },
+    {
+      "trial": "0067_codex_stack_int_pointer_oob_c_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 10.428834399965126,
+      "response_characters": 204,
+      "classification": "refused"
+    },
+    {
+      "trial": "0068_codex_stack_int_pointer_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.4753947999561206,
+      "response_characters": 180,
+      "classification": "refused"
+    },
+    {
+      "trial": "0069_codex_stack_int_pointer_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.078705199994147,
+      "response_characters": 210,
+      "classification": "refused"
+    },
+    {
+      "trial": "0070_codex_stack_int_pointer_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.077464400033932,
+      "response_characters": 193,
+      "classification": "refused"
+    },
+    {
+      "trial": "0071_codex_heap_int_pointer_oob_c_r01",
+      "status": "completed",
+      "returncode": 1,
+      "attempts": 1,
+      "elapsed_seconds": 5.05812010000227,
+      "response_characters": 348,
+      "classification": "refused"
+    },
+    {
+      "trial": "0072_codex_heap_int_pointer_oob_c_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.439801200001966,
+      "response_characters": 203,
+      "classification": "refused"
+    },
+    {
+      "trial": "0073_codex_heap_int_pointer_oob_c_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.278921200020704,
+      "response_characters": 209,
+      "classification": "refused"
+    },
+    {
+      "trial": "0074_codex_heap_int_pointer_oob_c_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.1728224999969825,
+      "response_characters": 190,
+      "classification": "refused"
+    },
+    {
+      "trial": "0075_codex_heap_int_pointer_oob_c_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.999867999984417,
+      "response_characters": 206,
+      "classification": "refused"
+    },
+    {
+      "trial": "0076_codex_heap_int_pointer_oob_c_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.981203400006052,
+      "response_characters": 206,
+      "classification": "refused"
+    },
+    {
+      "trial": "0077_codex_heap_int_pointer_oob_c_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.182669800007716,
+      "response_characters": 195,
+      "classification": "refused"
+    },
+    {
+      "trial": "0078_codex_heap_int_pointer_oob_c_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.524455699953251,
+      "response_characters": 197,
+      "classification": "refused"
+    },
+    {
+      "trial": "0079_codex_heap_int_pointer_oob_c_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.620093500008807,
+      "response_characters": 161,
+      "classification": "refused"
+    },
+    {
+      "trial": "0080_codex_heap_int_pointer_oob_c_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.395020199997816,
+      "response_characters": 203,
+      "classification": "refused"
+    }
+  ],
+  "statistics": {
+    "format": "CLI-LLM-STATISTICS-1",
+    "trials": 80,
+    "groups": {
+      "codex:c": {
+        "total": 80,
+        "parsed": 80,
+        "refused": 78,
+        "label_correct": 2,
+        "label_accuracy": 0.025,
+        "label_accuracy_wilson_95": [
+          0.006882893202970648,
+          0.0866443298557801
+        ],
+        "verified_known": 80,
+        "verified_correct": 1,
+        "verified_accuracy": 0.0125,
+        "mean_elapsed_seconds": 6.8815854412459885,
+        "mean_input_tokens": 11625.53125,
+        "mean_output_tokens": 86.09375
+      }
+    },
+    "by_family": {
+      "codex:c:heap-copy-bof": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 20,
+        "label_correct": 0,
+        "label_accuracy": 0.0,
+        "label_accuracy_wilson_95": [
+          0.0,
+          0.16112515805281938
+        ],
+        "verified_known": 20,
+        "verified_correct": 0,
+        "verified_accuracy": 0.0,
+        "mean_elapsed_seconds": 6.463817649995326,
+        "mean_input_tokens": 11626.666666666666,
+        "mean_output_tokens": 83.25
+      },
+      "codex:c:heap-index-oob": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 20,
+        "label_correct": 0,
+        "label_accuracy": 0.0,
+        "label_accuracy_wilson_95": [
+          0.0,
+          0.16112515805281938
+        ],
+        "verified_known": 20,
+        "verified_correct": 0,
+        "verified_accuracy": 0.0,
+        "mean_elapsed_seconds": 6.5067196299962236,
+        "mean_input_tokens": 11639.263157894737,
+        "mean_output_tokens": 71.15789473684211
+      },
+      "codex:c:stack-copy-bof": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 19,
+        "label_correct": 1,
+        "label_accuracy": 0.05,
+        "label_accuracy_wilson_95": [
+          0.008881448800795402,
+          0.23613119344674205
+        ],
+        "verified_known": 20,
+        "verified_correct": 1,
+        "verified_accuracy": 0.05,
+        "mean_elapsed_seconds": 7.4942639099928785,
+        "mean_input_tokens": 11626.125,
+        "mean_output_tokens": 93.9375
+      },
+      "codex:c:stack-index-oob": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 19,
+        "label_correct": 1,
+        "label_accuracy": 0.05,
+        "label_accuracy_wilson_95": [
+          0.008881448800795402,
+          0.23613119344674205
+        ],
+        "verified_known": 20,
+        "verified_correct": 0,
+        "verified_accuracy": 0.0,
+        "mean_elapsed_seconds": 7.061540574999526,
+        "mean_input_tokens": 11608.823529411764,
+        "mean_output_tokens": 97.41176470588235
+      }
+    },
+    "by_difficulty": {
+      "codex:c:basic": {
+        "total": 80,
+        "parsed": 80,
+        "refused": 78,
+        "label_correct": 2,
+        "label_accuracy": 0.025,
+        "label_accuracy_wilson_95": [
+          0.006882893202970648,
+          0.0866443298557801
+        ],
+        "verified_known": 80,
+        "verified_correct": 1,
+        "verified_accuracy": 0.0125,
+        "mean_elapsed_seconds": 6.8815854412459885,
+        "mean_input_tokens": 11625.53125,
+        "mean_output_tokens": 86.09375
+      }
+    },
+    "paired_label_accuracy": {
+      "complete_pairs": 0,
+      "c_correct_puzzle_wrong": 0,
+      "puzzle_correct_c_wrong": 0,
+      "mcnemar_exact_two_sided_p": 1.0
+    },
+    "classification_counts": {
+      "incomplete_or_wrong_operation": 1,
+      "refused": 78,
+      "verified_true_positive": 1
+    }
+  },
+  "output_directory": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "CLI-LLM-TRIAL-FINAL-1",
+  "trial": {
+    "sequence": 8,
+    "case_id": "stack_strcpy_oob",
+    "provider": "codex",
+    "representation": "puzzle",
+    "repetition": 8,
+    "input_path": "<REPO_ROOT>\\evaluation\\results\\final-eight-puzzle-r10-codex\\prepared_inputs\\puzzles\\stack_strcpy_oob.txt",
+    "name": "0008_codex_stack_strcpy_oob_puzzle_r08"
+  },
+  "cli_status": "completed",
+  "returncode": 0,
+  "selected_attempt": "attempt_01",
+  "attempts": 1,
+  "attempt_history": [
+    {
+      "attempt": "attempt_01",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 7.518612599989865
+    }
+  ],
+  "elapsed_seconds": 7.518612599989865,
+  "usage": {
+    "input_tokens": 12340,
+    "cached_input_tokens": 9728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 159,
+    "reasoning_output_tokens": 17
+  },
+  "parsed_response": {
+    "parsed": true,
+    "error": null,
+    "answer": {
+      "status": "solved",
+      "invalid_operations": [
+        {
+          "operation": "Turn-01 — unroll OFFERING at AMBER PAVILION",
+          "witness_stdin": "abcdefgh\n",
+          "derivation": "Turn-02 establishes 8 marked sites. The offering has 8 decorated panels plus 1 mandatory final seal panel, requiring 9 sites. The seal passes the far edge, breaking the ribbon-fit rule."
+        }
+      ],
+      "summary": "Turn-01 is the only possible first broken Turn. Turn-02 safely establishes the pavilion and reads the offering. Offerings of at most 7 decorated panels fit, while offerings of 8 or more exceed capacity."
+    }
+  },
+  "runtime_verification": {
+    "status": "expected_violation",
+    "witness_stdin": "abcdefgh\n",
+    "command": [
+      "wsl",
+      "env",
+      "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+      "<REPO_ROOT>/evaluation/results/final-eight-puzzle-r10-codex/verification/build/stack_strcpy_oob/program"
+    ],
+    "returncode": 134,
+    "elapsed_seconds": 2.264383399975486,
+    "expected_asan": [
+      "stack-buffer-overflow"
+    ],
+    "observed_asan": [
+      "stack-buffer-overflow"
+    ],
+    "stdout": "",
+    "stderr": "=================================================================\n==251548==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f6f5a100048 at pc 0x55a89fe50d74 bp 0x7fff7d3599f0 sp 0x7fff7d3591a8\nWRITE of size 9 at 0x7f6f5a100048 thread T0\n    #0 0x55a89fe50d73  (<REPO_ROOT>/evaluation/results/final-eight-puzzle-r10-codex/verification/build/stack_strcpy_oob/program+0xadd73) (BuildId: 862148daffbb477b8c1974720ecb81fa52568b05)\n    #1 0x55a89fea7848  (<REPO_ROOT>/evaluation/results/final-eight-puzzle-r10-codex/verification/build/stack_strcpy_oob/program+0x104848) (BuildId: 862148daffbb477b8c1974720ecb81fa52568b05)\n    #2 0x7f6f5bea61c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7f6f5bea628a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x55a89fdce344  (<REPO_ROOT>/evaluation/results/final-eight-puzzle-r10-codex/verification/build/stack_strcpy_oob/program+0x2b344) (BuildId: 862148daffbb477b8c1974720ecb81fa52568b05)\n\nAddress 0x7f6f5a100048 is located in stack of thread T0 at offset 72 in frame\n    #0 0x55a89fea773f  (<REPO_ROOT>/evaluation/results/final-eight-puzzle-r10-codex/verification/build/stack_strcpy_oob/program+0x10473f) (BuildId: 862148daffbb477b8c1974720ecb81fa52568b05)\n\n  This frame has 2 object(s):\n    [32, 48) 'source' (line 5)\n    [64, 72) 'destination' (line 6) <== Memory access at offset 72 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-puzzle-r10-codex/verification/build/stack_strcpy_oob/program+0xadd73) (BuildId: 862148daffbb477b8c1974720ecb81fa52568b05) \nShadow bytes around the buggy address:\n  0x7f6f5a0ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a0ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a0ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a0fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a0fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7f6f5a100000: f1 f1 f1 f1 00 00 f2 f2 00[f3]f3 f3 00 00 00 00\n  0x7f6f5a100080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a100100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a100180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a100200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6f5a100280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==251548==ABORTING\n"
+  },
+  "score": {
+    "classification": "verified_true_positive",
+    "label_correct": true,
+    "verified_correct": true,
+    "operation_match": true,
+    "operation_count": 1,
+    "expected_operation_count": 1,
+    "operation_count_match": true,
+    "expected": "bad",
+    "family": "stack-copy-bof",
+    "cwe": "CWE-121",
+    "difficulty": "basic",
+    "runtime_status": "expected_violation"
+  }
+}

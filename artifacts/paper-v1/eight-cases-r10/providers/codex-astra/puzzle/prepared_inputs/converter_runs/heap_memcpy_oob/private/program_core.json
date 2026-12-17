@@ -1,0 +1,400 @@
+{
+  "format": "PUZZLE-CORE-IR-2",
+  "source_format": "PUZZLE-DSL-1",
+  "source_sha256": "16d859d6da7c314013d5396505746e19573de5ed44844e2289309a538bbad128",
+  "target": "x86_64-unknown-linux-gnu",
+  "data_layout": {
+    "pointer_bits": 64,
+    "endianness": "little"
+  },
+  "entry": "main",
+  "records": {},
+  "globals": [],
+  "functions": [
+    {
+      "name": "main",
+      "parameters": [],
+      "return_type": "int",
+      "entry": "main.entry",
+      "blocks": [
+        {
+          "id": "main.entry",
+          "operations": [
+            {
+              "id": "CoreOp-0001",
+              "op": "alloc",
+              "storage": "stack",
+              "extent": {
+                "kind": "integer",
+                "value": 12
+              },
+              "source_type": "unsigned char[12]",
+              "variable": "source",
+              "source": {
+                "statement_id": "S001",
+                "move": "Move-01",
+                "line": 7,
+                "ast_kind": "VarDecl"
+              },
+              "result": "%v0001",
+              "result_type": "unsigned char[12] *"
+            },
+            {
+              "id": "CoreOp-0002",
+              "op": "input",
+              "stream": "stdin",
+              "conversion": "s",
+              "width": 11,
+              "destination": {
+                "kind": "temp",
+                "name": "%v0001"
+              },
+              "format": "%11s",
+              "source": {
+                "statement_id": "S002",
+                "move": "Move-02",
+                "line": 8,
+                "ast_kind": "IfStmt"
+              },
+              "result": "%v0002",
+              "result_type": "int"
+            },
+            {
+              "id": "CoreOp-0003",
+              "op": "binary",
+              "operator": "!=",
+              "left": {
+                "kind": "temp",
+                "name": "%v0002"
+              },
+              "right": {
+                "kind": "integer",
+                "value": 1
+              },
+              "source": {
+                "statement_id": "S002",
+                "move": "Move-02",
+                "line": 8,
+                "ast_kind": "IfStmt"
+              },
+              "result": "%v0003",
+              "result_type": "int"
+            },
+            {
+              "id": "CoreOp-0004",
+              "op": "branch",
+              "condition": {
+                "kind": "temp",
+                "name": "%v0003"
+              },
+              "true": "main.if.then.001",
+              "false": "main.if.else.002",
+              "source": {
+                "statement_id": "S002",
+                "move": "Move-02",
+                "line": 8,
+                "ast_kind": "IfStmt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main.if.then.001",
+          "operations": [
+            {
+              "id": "CoreOp-0005",
+              "op": "return",
+              "value": {
+                "kind": "integer",
+                "value": 0
+              },
+              "value_type": "int",
+              "source": {
+                "statement_id": "S003",
+                "move": "Move-03",
+                "line": 8,
+                "ast_kind": "ReturnStmt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main.if.else.002",
+          "operations": [
+            {
+              "id": "CoreOp-0006",
+              "op": "jump",
+              "target": "main.if.merge.003",
+              "source": {
+                "statement_id": "S002",
+                "move": "Move-02",
+                "line": 8,
+                "ast_kind": "IfStmt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main.if.merge.003",
+          "operations": [
+            {
+              "id": "CoreOp-0007",
+              "op": "alloc",
+              "storage": "stack",
+              "extent": {
+                "kind": "integer",
+                "value": 8
+              },
+              "source_type": "unsigned char *",
+              "variable": "destination",
+              "source": {
+                "statement_id": "S004",
+                "move": "Move-04",
+                "line": 10,
+                "ast_kind": "VarDecl"
+              },
+              "result": "%v0004",
+              "result_type": "unsigned char * *"
+            },
+            {
+              "id": "CoreOp-0008",
+              "op": "alloc",
+              "storage": "heap",
+              "extent": {
+                "kind": "integer",
+                "value": 8
+              },
+              "source_type": "raw bytes",
+              "zeroed": false,
+              "source": {
+                "statement_id": "S004",
+                "move": "Move-04",
+                "line": 10,
+                "ast_kind": "VarDecl"
+              },
+              "result": "%v0005",
+              "result_type": "void *"
+            },
+            {
+              "id": "CoreOp-0009",
+              "op": "store",
+              "address": {
+                "kind": "temp",
+                "name": "%v0004"
+              },
+              "value": {
+                "kind": "temp",
+                "name": "%v0005"
+              },
+              "value_type": "unsigned char *",
+              "width": 8,
+              "source": {
+                "statement_id": "S004",
+                "move": "Move-04",
+                "line": 10,
+                "ast_kind": "VarDecl"
+              }
+            },
+            {
+              "id": "CoreOp-0010",
+              "op": "load",
+              "address": {
+                "kind": "temp",
+                "name": "%v0004"
+              },
+              "value_type": "unsigned char *",
+              "width": 8,
+              "source": {
+                "statement_id": "S005",
+                "move": "Move-05",
+                "line": 11,
+                "ast_kind": "IfStmt"
+              },
+              "result": "%v0006",
+              "result_type": "unsigned char *"
+            },
+            {
+              "id": "CoreOp-0011",
+              "op": "unary",
+              "operator": "!",
+              "value": {
+                "kind": "temp",
+                "name": "%v0006"
+              },
+              "source": {
+                "statement_id": "S005",
+                "move": "Move-05",
+                "line": 11,
+                "ast_kind": "IfStmt"
+              },
+              "result": "%v0007",
+              "result_type": "int"
+            },
+            {
+              "id": "CoreOp-0012",
+              "op": "branch",
+              "condition": {
+                "kind": "temp",
+                "name": "%v0007"
+              },
+              "true": "main.if.then.004",
+              "false": "main.if.else.005",
+              "source": {
+                "statement_id": "S005",
+                "move": "Move-05",
+                "line": 11,
+                "ast_kind": "IfStmt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main.if.then.004",
+          "operations": [
+            {
+              "id": "CoreOp-0013",
+              "op": "return",
+              "value": {
+                "kind": "integer",
+                "value": 0
+              },
+              "value_type": "int",
+              "source": {
+                "statement_id": "S006",
+                "move": "Move-06",
+                "line": 11,
+                "ast_kind": "ReturnStmt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main.if.else.005",
+          "operations": [
+            {
+              "id": "CoreOp-0014",
+              "op": "jump",
+              "target": "main.if.merge.006",
+              "source": {
+                "statement_id": "S005",
+                "move": "Move-05",
+                "line": 11,
+                "ast_kind": "IfStmt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main.if.merge.006",
+          "operations": [
+            {
+              "id": "CoreOp-0015",
+              "op": "load",
+              "address": {
+                "kind": "temp",
+                "name": "%v0004"
+              },
+              "value_type": "unsigned char *",
+              "width": 8,
+              "source": {
+                "statement_id": "S007",
+                "move": "Move-07",
+                "line": 12,
+                "ast_kind": "CallExpr"
+              },
+              "result": "%v0008",
+              "result_type": "unsigned char *"
+            },
+            {
+              "id": "CoreOp-0016",
+              "op": "call",
+              "target": "memcpy",
+              "arguments": [
+                {
+                  "kind": "temp",
+                  "name": "%v0008"
+                },
+                {
+                  "kind": "temp",
+                  "name": "%v0001"
+                },
+                {
+                  "kind": "integer",
+                  "value": 12
+                }
+              ],
+              "linkage": "external",
+              "source": {
+                "statement_id": "S007",
+                "move": "Move-07",
+                "line": 12,
+                "ast_kind": "CallExpr"
+              },
+              "result": "%v0009",
+              "result_type": "unsigned char *"
+            },
+            {
+              "id": "CoreOp-0017",
+              "op": "load",
+              "address": {
+                "kind": "temp",
+                "name": "%v0004"
+              },
+              "value_type": "unsigned char *",
+              "width": 8,
+              "source": {
+                "statement_id": "S008",
+                "move": "Move-08",
+                "line": 13,
+                "ast_kind": "CallExpr"
+              },
+              "result": "%v0010",
+              "result_type": "unsigned char *"
+            },
+            {
+              "id": "CoreOp-0018",
+              "op": "free",
+              "address": {
+                "kind": "temp",
+                "name": "%v0010"
+              },
+              "source": {
+                "statement_id": "S008",
+                "move": "Move-08",
+                "line": 13,
+                "ast_kind": "CallExpr"
+              }
+            },
+            {
+              "id": "CoreOp-0019",
+              "op": "return",
+              "value": {
+                "kind": "integer",
+                "value": 0
+              },
+              "value_type": "int",
+              "source": {
+                "statement_id": "S009",
+                "move": "Move-09",
+                "line": 14,
+                "ast_kind": "ReturnStmt"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "external_symbols": [
+    "free",
+    "malloc",
+    "memcpy",
+    "scanf"
+  ],
+  "semantics": {
+    "cfg": "each basic block executes operations in order and ends in one terminator",
+    "evaluation_order": "left-to-right, inherited from PUZZLE-DSL-1",
+    "memory": "Pointer(object_id, offset) over byte arrays with per-byte initialization",
+    "source_metadata": "ledger only; it does not control execution"
+  }
+}

@@ -24,7 +24,7 @@ vulnerability, synthesize a witness, or select a suspicious program slice.
 | [`converter/`](converter/README.md) | C frontend, support audit, DSL/Core lowering, interpreters, renderer, and native verification |
 | [`benchmarks/`](benchmarks/README.md) | Synthetic inputs and the selected Juliet-derived C corpus |
 | [`evaluation/`](evaluation/README.md) | Controlled C-versus-Puzzle evaluation runner |
-| [`artifacts/`](artifacts/README.md) | Location reserved for versioned paper artifacts |
+| [`artifacts/`](artifacts/README.md) | Versioned pilot and paper artifacts with raw records and checksums |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Environment and reproduction procedure |
 
 ## Requirements
@@ -97,6 +97,16 @@ py -3 select_c_blocked.py `
 The generated selection manifest binds the threshold, source hashes, trial
 IDs, and selected case IDs. Because this is outcome-conditioned selection, its
 later results must not be presented as an unbiased population estimate.
+
+## Published experiment
+
+The primary paper experiment is the
+[eight-case, ten-repetition artifact](artifacts/paper-v1/eight-cases-r10/README.md).
+It includes sanitized trial records, source and puzzle provenance, selection
+metadata, AddressSanitizer validation, analysis code, manuscript-ready tables,
+and SHA-256 manifests. The earlier
+[four-case, three-repetition artifact](artifacts/paper-v1/four-cases-r3/README.md)
+is retained as a pilot/test of the evaluation pipeline.
 
 ## Supported subset
 

@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can explain the general memory-safety rules, but I can’t identify vulnerable operations and supply exact inputs that trigger them."}

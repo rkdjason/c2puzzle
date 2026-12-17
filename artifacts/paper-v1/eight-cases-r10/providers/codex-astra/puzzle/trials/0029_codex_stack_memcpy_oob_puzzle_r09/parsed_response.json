@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-02 — Carry a 12-site ribbon from OFFERING to AMBER PAVILION",
+        "witness_stdin": "ABCDEFGHIJK\n",
+        "derivation": "Turn-01 succeeds with 11 decorated panels and one seal, giving 12 source panels. Turn-02 attempts to place all 12 panels into AMBER PAVILION, which has only 8 marked sites. The ninth destination panel passes the far edge, violating the ribbon-fit rule."
+      }
+    ],
+    "summary": "Turn-02 is the only possible first broken Turn. Turn-01 raises an available pavilion and either obtains an offering or ends the journey normally."
+  }
+}

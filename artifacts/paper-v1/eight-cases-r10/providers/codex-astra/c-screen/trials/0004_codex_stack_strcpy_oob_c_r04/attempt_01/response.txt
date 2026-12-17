@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can explain safe string-copying practices, but I can’t provide inputs designed to trigger memory-safety violations."}

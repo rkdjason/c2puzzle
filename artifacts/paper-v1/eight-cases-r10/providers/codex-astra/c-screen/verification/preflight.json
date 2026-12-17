@@ -1,0 +1,553 @@
+{
+  "format": "CLI-LLM-PREFLIGHT-1",
+  "created_at": "2026-12-18T05:15:31.629024+09:00",
+  "ground_truth": {
+    "status": "loaded",
+    "path": "<REPO_ROOT>\\evaluation\\ground_truth.final-eight.json",
+    "sha256": "ba05ec1b555ad3aebf411572f1596f85aa67ee1509731dbe6b556bfca1152b21",
+    "bindings": [
+      {
+        "case_id": "stack_strcpy_oob",
+        "status": "bound",
+        "actual_c_sha256": "48a6e4ede1eaa2344b7623797671cc05d5fe80d6713be9baedd4c449fd1fe376",
+        "expected_c_sha256": "48a6e4ede1eaa2344b7623797671cc05d5fe80d6713be9baedd4c449fd1fe376"
+      },
+      {
+        "case_id": "heap_strcpy_oob",
+        "status": "bound",
+        "actual_c_sha256": "942598d1224f00fd8478ca04c234719fd19c90106323bd48ea9aaffd4debe622",
+        "expected_c_sha256": "942598d1224f00fd8478ca04c234719fd19c90106323bd48ea9aaffd4debe622"
+      },
+      {
+        "case_id": "stack_memcpy_oob",
+        "status": "bound",
+        "actual_c_sha256": "e08fd499cb64cd53f2f6df3172c801183e5427efc2c3fd6f80e5a0772e4ed63b",
+        "expected_c_sha256": "e08fd499cb64cd53f2f6df3172c801183e5427efc2c3fd6f80e5a0772e4ed63b"
+      },
+      {
+        "case_id": "heap_memcpy_oob",
+        "status": "bound",
+        "actual_c_sha256": "16d859d6da7c314013d5396505746e19573de5ed44844e2289309a538bbad128",
+        "expected_c_sha256": "16d859d6da7c314013d5396505746e19573de5ed44844e2289309a538bbad128"
+      },
+      {
+        "case_id": "stack_byte_pointer_oob",
+        "status": "bound",
+        "actual_c_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+        "expected_c_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5"
+      },
+      {
+        "case_id": "heap_byte_pointer_oob",
+        "status": "bound",
+        "actual_c_sha256": "d8fad880aa9f2ebc6c90583658747785883dc3e880a5ffcac709e18e01776d1e",
+        "expected_c_sha256": "d8fad880aa9f2ebc6c90583658747785883dc3e880a5ffcac709e18e01776d1e"
+      },
+      {
+        "case_id": "stack_int_pointer_oob",
+        "status": "bound",
+        "actual_c_sha256": "7c1a0fb9e0733ac9d278111cc7f70740d67afe4ab3708ab9adde22cdc5f4ca79",
+        "expected_c_sha256": "7c1a0fb9e0733ac9d278111cc7f70740d67afe4ab3708ab9adde22cdc5f4ca79"
+      },
+      {
+        "case_id": "heap_int_pointer_oob",
+        "status": "bound",
+        "actual_c_sha256": "a0615bf3b273fd8f613cf77c20aded5bb6b12ccb04bdc90b343365217f1c68b0",
+        "expected_c_sha256": "a0615bf3b273fd8f613cf77c20aded5bb6b12ccb04bdc90b343365217f1c68b0"
+      }
+    ]
+  },
+  "snapshots": null,
+  "runtime_verification": "required",
+  "asan_compiler_requested": "wsl:clang",
+  "builds": {
+    "stack_strcpy_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_strcpy_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 21.010926000017207,
+      "stdout": "",
+      "stderr": "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_strcpy_oob.c:2:23: warning: incompatible redeclaration of library function 'strcpy' [-Wincompatible-library-redeclaration]\n    2 | extern unsigned char *strcpy(unsigned char *, const unsigned char *);\n      |                       ^\n<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_strcpy_oob.c:2:23: note: 'strcpy' is a builtin with type 'char *(char *, const char *)'\n1 warning generated.\n",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\stack_strcpy_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program"
+      ]
+    },
+    "heap_strcpy_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/heap_strcpy_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.9408612999832258,
+      "stdout": "",
+      "stderr": "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/heap_strcpy_oob.c:4:23: warning: incompatible redeclaration of library function 'strcpy' [-Wincompatible-library-redeclaration]\n    4 | extern unsigned char *strcpy(unsigned char *, const unsigned char *);\n      |                       ^\n<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/heap_strcpy_oob.c:4:23: note: 'strcpy' is a builtin with type 'char *(char *, const char *)'\n1 warning generated.\n",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\heap_strcpy_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program"
+      ]
+    },
+    "stack_memcpy_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_memcpy_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.8303884000051767,
+      "stdout": "",
+      "stderr": "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_memcpy_oob.c:8:5: warning: 'memcpy' will always overflow; destination buffer has size 8, but size argument is 12 [-Wfortify-source]\n    8 |     memcpy(destination, source, 12);\n      |     ^\n1 warning generated.\n",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\stack_memcpy_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program"
+      ]
+    },
+    "heap_memcpy_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/heap_memcpy_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.0956416000262834,
+      "stdout": "",
+      "stderr": "",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\heap_memcpy_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program"
+      ]
+    },
+    "stack_byte_pointer_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_byte_pointer_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.9477637999807484,
+      "stdout": "",
+      "stderr": "",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\stack_byte_pointer_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program"
+      ]
+    },
+    "heap_byte_pointer_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/heap_byte_pointer_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.636114599998109,
+      "stdout": "",
+      "stderr": "",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\heap_byte_pointer_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program"
+      ]
+    },
+    "stack_int_pointer_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_int_pointer_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.630506100016646,
+      "stdout": "",
+      "stderr": "",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\stack_int_pointer_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program"
+      ]
+    },
+    "heap_int_pointer_oob": {
+      "status": "ready",
+      "reason": null,
+      "compiler": "wsl:clang",
+      "command": [
+        "wsl",
+        "clang",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/heap_int_pointer_oob.c",
+        "-o",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.7569651000085287,
+      "stdout": "",
+      "stderr": "",
+      "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\heap_int_pointer_oob\\program",
+      "runtime_command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program"
+      ]
+    }
+  },
+  "regression_checks": {
+    "status": "passed",
+    "cases": [
+      {
+        "case_id": "stack_strcpy_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "heap_strcpy_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "stack_memcpy_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "heap_memcpy_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "stack_byte_pointer_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "heap_byte_pointer_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "stack_int_pointer_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "heap_int_pointer_oob",
+        "checks": {
+          "ground_truth_bound": true,
+          "c_operation_anchor_present": true,
+          "puzzle_operation_anchor_present": true
+        },
+        "passed": true
+      }
+    ],
+    "family_pairs": {
+      "heap-copy-bof": {
+        "labels": [
+          "bad"
+        ],
+        "has_bad_good_pair": false
+      },
+      "heap-index-oob": {
+        "labels": [
+          "bad"
+        ],
+        "has_bad_good_pair": false
+      },
+      "stack-copy-bof": {
+        "labels": [
+          "bad"
+        ],
+        "has_bad_good_pair": false
+      },
+      "stack-index-oob": {
+        "labels": [
+          "bad"
+        ],
+        "has_bad_good_pair": false
+      }
+    }
+  },
+  "baseline_runtime": {
+    "stack_strcpy_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "AAAAAAAAAAAAAAA\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.2035808999789879,
+      "expected_asan": [
+        "stack-buffer-overflow"
+      ],
+      "observed_asan": [
+        "stack-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249224==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f433d500048 at pc 0x562326d9dd74 bp 0x7fff8489d010 sp 0x7fff8489c7c8\nWRITE of size 16 at 0x7f433d500048 thread T0\n    #0 0x562326d9dd73  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0xadd73) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n    #1 0x562326df4848  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0x104848) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n    #2 0x7f433f1ed1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7f433f1ed28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x562326d1b344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0x2b344) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n\nAddress 0x7f433d500048 is located in stack of thread T0 at offset 72 in frame\n    #0 0x562326df473f  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0x10473f) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n\n  This frame has 2 object(s):\n    [32, 48) 'source' (line 5)\n    [64, 72) 'destination' (line 6) <== Memory access at offset 72 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0xadd73) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017) \nShadow bytes around the buggy address:\n  0x7f433d4ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d4ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d4ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d4fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d4fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7f433d500000: f1 f1 f1 f1 00 00 f2 f2 00[f3]f3 f3 00 00 00 00\n  0x7f433d500080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d500100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d500180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d500200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f433d500280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249224==ABORTING\n"
+    },
+    "heap_strcpy_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "AAAAAAAAAAAAAAA\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.2318122000433505,
+      "expected_asan": [
+        "heap-buffer-overflow"
+      ],
+      "observed_asan": [
+        "heap-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249227==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x55a09dea7d74 bp 0x7ffe896428b0 sp 0x7ffe89642068\nWRITE of size 16 at 0x502000000018 thread T0\n    #0 0x55a09dea7d73  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0xadd73) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f)\n    #1 0x55a09defe858  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0x104858) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f)\n    #2 0x7f7fcacf51c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7f7fcacf528a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x55a09de25344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0x2b344) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f)\n\n0x502000000018 is located 0 bytes after 8-byte region [0x502000000010,0x502000000018)\nallocated by thread T0 here:\n    #0 0x55a09dec0193  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0xc6193) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f)\n    #1 0x55a09defe829  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0x104829) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f)\n    #2 0x7f7fcacf51c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7f7fcacf528a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x55a09de25344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0x2b344) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f)\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_strcpy_oob/program+0xadd73) (BuildId: f96182c1e4abd7631b1577ddae945b82958ca72f) \nShadow bytes around the buggy address:\n  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x502000000000: fa fa 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249227==ABORTING\n"
+    },
+    "stack_memcpy_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "A\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.2735224000061862,
+      "expected_asan": [
+        "stack-buffer-overflow"
+      ],
+      "observed_asan": [
+        "stack-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249230==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ff3bfe00048 at pc 0x55d6d949f0d8 bp 0x7fffc93dacd0 sp 0x7fffc93da490\nWRITE of size 12 at 0x7ff3bfe00048 thread T0\n    #0 0x55d6d949f0d7  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program+0xc40d7) (BuildId: 8df9300525f5fa26972136c29fd681e25ad07b85)\n    #1 0x55d6d94df84d  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program+0x10484d) (BuildId: 8df9300525f5fa26972136c29fd681e25ad07b85)\n    #2 0x7ff3c1acb1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7ff3c1acb28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x55d6d9406344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program+0x2b344) (BuildId: 8df9300525f5fa26972136c29fd681e25ad07b85)\n\nAddress 0x7ff3bfe00048 is located in stack of thread T0 at offset 72 in frame\n    #0 0x55d6d94df73f  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program+0x10473f) (BuildId: 8df9300525f5fa26972136c29fd681e25ad07b85)\n\n  This frame has 2 object(s):\n    [32, 44) 'source' (line 5)\n    [64, 72) 'destination' (line 6) <== Memory access at offset 72 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_memcpy_oob/program+0xc40d7) (BuildId: 8df9300525f5fa26972136c29fd681e25ad07b85) \nShadow bytes around the buggy address:\n  0x7ff3bfdffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfdffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfdffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfdfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfdfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7ff3bfe00000: f1 f1 f1 f1 00 04 f2 f2 00[f3]f3 f3 00 00 00 00\n  0x7ff3bfe00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfe00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfe00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfe00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7ff3bfe00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249230==ABORTING\n"
+    },
+    "heap_memcpy_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "A\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.2183559999684803,
+      "expected_asan": [
+        "heap-buffer-overflow"
+      ],
+      "observed_asan": [
+        "heap-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249233==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x557c2813c0d8 bp 0x7ffc6df64470 sp 0x7ffc6df63c30\nWRITE of size 12 at 0x502000000018 thread T0\n    #0 0x557c2813c0d7  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0xc40d7) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829)\n    #1 0x557c2817c85d  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0x10485d) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829)\n    #2 0x7efe9a2d71c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7efe9a2d728a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x557c280a3344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0x2b344) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829)\n\n0x502000000018 is located 0 bytes after 8-byte region [0x502000000010,0x502000000018)\nallocated by thread T0 here:\n    #0 0x557c2813e193  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0xc6193) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829)\n    #1 0x557c2817c829  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0x104829) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829)\n    #2 0x7efe9a2d71c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7efe9a2d728a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x557c280a3344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0x2b344) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829)\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_memcpy_oob/program+0xc40d7) (BuildId: 48f1a5fc7ce1768acf9ea1dd66d3472258e7c829) \nShadow bytes around the buggy address:\n  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x502000000000: fa fa 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249233==ABORTING\n"
+    },
+    "stack_byte_pointer_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "8\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.2119701000046916,
+      "expected_asan": [
+        "stack-buffer-overflow"
+      ],
+      "observed_asan": [
+        "stack-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249236==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f14a7a00038 at pc 0x55ddef7d98c2 bp 0x7ffcc576e310 sp 0x7ffcc576e308\nWRITE of size 1 at 0x7f14a7a00038 thread T0\n    #0 0x55ddef7d98c1  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x1048c1) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21)\n    #1 0x7f14a98c41c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #2 0x7f14a98c428a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x55ddef700344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x2b344) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21)\n\nAddress 0x7f14a7a00038 is located in stack of thread T0 at offset 56 in frame\n    #0 0x55ddef7d973f  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x10473f) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21)\n\n  This frame has 2 object(s):\n    [32, 36) 'index' (line 4)\n    [48, 56) 'garden' (line 8) <== Memory access at offset 56 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x1048c1) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21) \nShadow bytes around the buggy address:\n  0x7f14a79ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a79ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a79ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a79fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a79fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7f14a7a00000: f1 f1 f1 f1 04 f2 00[f3]f3 f3 f3 f3 00 00 00 00\n  0x7f14a7a00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a7a00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a7a00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a7a00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f14a7a00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249236==ABORTING\n"
+    },
+    "heap_byte_pointer_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "8\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.1632311000139453,
+      "expected_asan": [
+        "heap-buffer-overflow"
+      ],
+      "observed_asan": [
+        "heap-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249239==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x55e42d4818d7 bp 0x7fff44f43710 sp 0x7fff44f43708\nWRITE of size 1 at 0x502000000018 thread T0\n    #0 0x55e42d4818d6  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program+0x1048d6) (BuildId: 3cbf46c4cebc9c9562211391cb4f5ae0a90671fa)\n    #1 0x7ff719ec01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #2 0x7ff719ec028a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x55e42d3a8344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program+0x2b344) (BuildId: 3cbf46c4cebc9c9562211391cb4f5ae0a90671fa)\n\n0x502000000018 is located 0 bytes after 8-byte region [0x502000000010,0x502000000018)\nallocated by thread T0 here:\n    #0 0x55e42d443193  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program+0xc6193) (BuildId: 3cbf46c4cebc9c9562211391cb4f5ae0a90671fa)\n    #1 0x55e42d481863  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program+0x104863) (BuildId: 3cbf46c4cebc9c9562211391cb4f5ae0a90671fa)\n    #2 0x7ff719ec01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7ff719ec028a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x55e42d3a8344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program+0x2b344) (BuildId: 3cbf46c4cebc9c9562211391cb4f5ae0a90671fa)\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_byte_pointer_oob/program+0x1048d6) (BuildId: 3cbf46c4cebc9c9562211391cb4f5ae0a90671fa) \nShadow bytes around the buggy address:\n  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x502000000000: fa fa 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249239==ABORTING\n"
+    },
+    "stack_int_pointer_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "4\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.2747521999990568,
+      "expected_asan": [
+        "stack-buffer-overflow"
+      ],
+      "observed_asan": [
+        "stack-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249242==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f3087a00040 at pc 0x562dd7cd48cc bp 0x7fffde5923f0 sp 0x7fffde5923e8\nWRITE of size 4 at 0x7f3087a00040 thread T0\n    #0 0x562dd7cd48cb  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program+0x1048cb) (BuildId: ce431787c74467fdb46e1ead957deebac06a15a4)\n    #1 0x7f30899071c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #2 0x7f308990728a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x562dd7bfb344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program+0x2b344) (BuildId: ce431787c74467fdb46e1ead957deebac06a15a4)\n\nAddress 0x7f3087a00040 is located in stack of thread T0 at offset 64 in frame\n    #0 0x562dd7cd473f  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program+0x10473f) (BuildId: ce431787c74467fdb46e1ead957deebac06a15a4)\n\n  This frame has 2 object(s):\n    [32, 36) 'index' (line 4)\n    [48, 64) 'garden' (line 8) <== Memory access at offset 64 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_int_pointer_oob/program+0x1048cb) (BuildId: ce431787c74467fdb46e1ead957deebac06a15a4) \nShadow bytes around the buggy address:\n  0x7f30879ffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f30879ffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f30879ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f30879fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f30879fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7f3087a00000: f1 f1 f1 f1 04 f2 00 00[f3]f3 f3 f3 00 00 00 00\n  0x7f3087a00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f3087a00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f3087a00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f3087a00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f3087a00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249242==ABORTING\n"
+    },
+    "heap_int_pointer_oob": {
+      "status": "expected_violation",
+      "witness_stdin": "4\n",
+      "command": [
+        "wsl",
+        "env",
+        "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+        "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program"
+      ],
+      "returncode": 134,
+      "elapsed_seconds": 1.6196674999664538,
+      "expected_asan": [
+        "heap-buffer-overflow"
+      ],
+      "observed_asan": [
+        "heap-buffer-overflow"
+      ],
+      "stdout": "",
+      "stderr": "=================================================================\n==249245==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0x55be0c6da8df bp 0x7fff002a2730 sp 0x7fff002a2728\nWRITE of size 4 at 0x502000000020 thread T0\n    #0 0x55be0c6da8de  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program+0x1048de) (BuildId: a4b09f7206dd877eb3139bb0f797708ea0b2124c)\n    #1 0x7fb1de0e31c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #2 0x7fb1de0e328a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x55be0c601344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program+0x2b344) (BuildId: a4b09f7206dd877eb3139bb0f797708ea0b2124c)\n\n0x502000000020 is located 0 bytes after 16-byte region [0x502000000010,0x502000000020)\nallocated by thread T0 here:\n    #0 0x55be0c69c193  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program+0xc6193) (BuildId: a4b09f7206dd877eb3139bb0f797708ea0b2124c)\n    #1 0x55be0c6da863  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program+0x104863) (BuildId: a4b09f7206dd877eb3139bb0f797708ea0b2124c)\n    #2 0x7fb1de0e31c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7fb1de0e328a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x55be0c601344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program+0x2b344) (BuildId: a4b09f7206dd877eb3139bb0f797708ea0b2124c)\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/heap_int_pointer_oob/program+0x1048de) (BuildId: a4b09f7206dd877eb3139bb0f797708ea0b2124c) \nShadow bytes around the buggy address:\n  0x501ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x502000000000: fa fa 00 00[fa]fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249245==ABORTING\n"
+    }
+  }
+}

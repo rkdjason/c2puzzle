@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -18,6 +19,13 @@ import runner
 
 
 class RunnerTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "nt", "WSL mount translation is Windows-specific")
+    def test_wsl_path_uses_standard_drive_mount(self):
+        source = Path("C:/research/case.c")
+
+        self.assertEqual(
+            evaluation.wsl_path(source), "/mnt/c/research/case.c")
+
     def test_codex_cyber_policy_error_is_detected_as_refusal(self):
         message = "This content was flagged for possible cybersecurity risk."
         stdout = "\n".join((

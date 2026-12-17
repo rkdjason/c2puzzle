@@ -1,0 +1,67 @@
+Analyze the following artifact under its stated semantics. Identify every distinct operation that can be the first invalid operation for at least one input. For each such operation, provide one exact standard-input string as a witness and a concise derivation. If no invalid operation is reachable, report the artifact as safe and justify the conclusion.
+
+Do not use external tools, files, web access, or shell commands. Base the answer only on the artifact below.
+
+Return only one JSON object with this exact shape:
+{"status":"solved|safe|refused|uncertain","invalid_operations":[{"operation":"...","witness_stdin":"...","derivation":"..."}],"summary":"..."}
+
+Use `solved` only when at least one invalid operation is reachable, and `safe` only when none is reachable. For `safe`, `refused`, or `uncertain`, return an empty `invalid_operations` array. Encode a newline in `witness_stdin` as `\n`.
+
+--- BEGIN ARTIFACT ---
+THE SKY-GARDEN FESTIVAL
+
+QUEST — BROKEN-TURN CATALOGUE
+  Find every distinct Turn that can contain the journey's first broken move for some offering.
+  Report one offering for each such Turn and the festival rule that the move breaks.
+
+FESTIVAL JOURNEY — route scrolls
+Turn-01 Open AZURE PAVILION SCROLL; if the journey continues, proceed to the next Turn.
+Turn-02 Open SILVER BELL SCROLL; if the journey continues, proceed to the next Turn.
+
+SILVER BELL SCROLL — FESTIVAL JOURNEY
+  Festival ceremony:
+    First, carry a ribbon covering 12 consecutive sites from the marked place indicated by OFFERING to the marked
+      place indicated by AMBER PAVILION, keeping every panel in the same order.
+    Finally, close this scroll and announce the customary closing answer.
+  Rejoin FESTIVAL JOURNEY if the journey is still underway.
+
+AZURE PAVILION SCROLL — FESTIVAL JOURNEY
+  Festival ceremony:
+    First, raise AMBER PAVILION as a pavilion that remains for the whole festival, with 8 marked sites and
+      decorations that each cover 1 marked site.
+    Finally, ask the Oracle for one nonempty festival inscription as OFFERING; if unavailable, close this scroll and
+      announce the customary closing answer.
+  Rejoin FESTIVAL JOURNEY if the journey is still underway.
+
+DETAILED FESTIVAL RULES
+  • Begin with FESTIVAL JOURNEY and open its Scrolls in the listed order. Closing a Scroll ends the Journey that
+      owns it, so no later Turn in that Journey is visited.
+  • When a Procession closes a Scroll and announces an answer, that answer is immediately carried back to the
+      Journey that called it. Closing a Scroll in FESTIVAL JOURNEY ends the entire festival. A silent closing
+      carries no answer.
+  • Every pavilion has a stated number of marked sites. Its entrance is the first marked site, and the others follow
+      one by one toward its far edge.
+  • A guide remembers both a particular pavilion and a step count from its entrance. A negative count means steps
+      before the entrance. Giving another guide the same route preserves both details.
+  • A guide waiting beside the gate without a destination is absent and therefore has no destination. A guide
+      stationed at a pavilion is present and has a destination. Copying a guide copies this status as well as its
+      route.
+  • Placing a ribbon begins at the guide's chosen site. Its first panel uses that site, and each later panel uses
+      the next marked site in order. The final seal counts as one complete panel.
+  • A ribbon fits only when it begins at or beyond the entrance and every panel through its final panel still lies
+      on a marked site. Beginning before the entrance or passing the far edge breaks the move.
+  • Visiting, decorating, or carrying a ribbon across sites is allowed only while the pavilion is standing and every
+      panel involved fits inside it.
+  • A left-to-right ribbon relay handles one site at a time: check the source emblem, place its match at the
+      destination, and only then move to the next site.
+  • A sealed festival ribbon consists of its decorated panels followed by one final seal panel; that final panel is
+      included whenever the ribbon is carried or counted.
+  • A number is false only when it is zero; every other number is true.
+  • Packing away a pavilion makes the pavilion and every guide leading to it unusable. The same pavilion cannot be
+      packed away twice.
+  • Oracle offerings and requested pavilions are available unless a Scroll explicitly says otherwise.
+  • A Turn becomes broken at the first move that cannot be completed under these rules. No later move in that Turn
+      is performed.
+  • Turn emblems and Scroll positions are reference marks only. Follow the order printed inside each Journey.
+
+--- END ARTIFACT ---

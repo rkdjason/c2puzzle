@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-01 — Carry the 12-site ribbon from OFFERING to HERON GUIDE",
+        "witness_stdin": "ABCDEFGHIJKL\n",
+        "derivation": "Turn-02 accepts the 12-character offering. Turn-03 raises an 8-site pavilion and stations HERON GUIDE at its entrance. Turn-01 requires 12 destination sites, but only 8 are available. The ninth panel passes the far edge, breaking the ribbon-fit rule. The source has sufficient panels, and all earlier moves are valid."
+      }
+    ],
+    "summary": "Turn-01 is the only Turn that can contain the first broken move. The ribbon carry exceeds the destination pavilion's capacity, so packing away the pavilion is never reached."
+  }
+}

@@ -1,0 +1,2 @@
+2026-12-17T20:17:00.846026Z ERROR codex_models_manager::manager: failed to load models cache: EOF while parsing a value at line 1 column 0
+2026-12-17T20:17:01.232234Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell

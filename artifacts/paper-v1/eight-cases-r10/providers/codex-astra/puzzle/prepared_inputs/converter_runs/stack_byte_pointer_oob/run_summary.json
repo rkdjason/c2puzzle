@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "format": "ast-game",
+  "input_path": "<REPO_ROOT>\\evaluation\\results\\final-eight-puzzle-r10-codex\\prepared_inputs\\c_inputs\\stack_byte_pointer_oob.c",
+  "extra_sources": [],
+  "selected_source": "private\\input.c",
+  "source_bundle": null,
+  "source_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+  "toolchain": {
+    "clang": "<CLANG>",
+    "include": null,
+    "local_include": "<REPO_ROOT>\\evaluation\\results\\final-eight-puzzle-r10-codex\\prepared_inputs\\c_inputs",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "public_file": "public\\complete_rulebook.txt",
+  "translation": {
+    "format": "STATE-TRANSITION-GAME-1",
+    "source_format": "PUZZLE-DSL-1",
+    "source_sha256": "d01d7b2ffd2b2ca4def2d2a1812b85152d6691f43cc6baa2cd910fff4adef1a5",
+    "source_statements": 9,
+    "public_phases": 3,
+    "aggregation_ratio": 3.0,
+    "many_to_one_phases": 3,
+    "presentation_style": "disclosed-scrolls",
+    "presentation_layout": "shuffled",
+    "layout_seed": 20261217,
+    "phase_labels_permuted": true,
+    "scroll_definitions_shuffled": true,
+    "public_surface_normalization": {
+      "enabled": true,
+      "constant_branches_folded": 0,
+      "copy_loops_aggregated": 0,
+      "neutral_returns_abstracted": 3,
+      "static_lengths_resolved": 0
+    },
+    "public_semantic_projection": {
+      "base_dsl_core_semantics": "unchanged",
+      "integer_profile_mode": "range-proved-ordinary-numbers",
+      "emitted_features": [
+        "ordered_condition"
+      ],
+      "ordered_conditions_rendered_as_paths": true,
+      "nonnegative_masks_rendered_as_circular_trails": false,
+      "nonnegative_right_shifts_rendered_as_division": false
+    },
+    "literal_source_identifiers_public": false,
+    "paths_searched": 0,
+    "slices_computed": 0,
+    "witnesses_generated": 0,
+    "quest_mode": "all",
+    "public_sha256": "8353a564362a06bbb6df28c587e9e56a77925c1fe6843f07282234d4ceb76ca8"
+  },
+  "call_graph": {
+    "file": "private/source_call_graph.json",
+    "entry_functions": [
+      "main"
+    ],
+    "defined_functions": 1,
+    "reachable_functions": 1,
+    "internal_edges": 0
+  },
+  "core_ir": {
+    "functions": 1,
+    "blocks": 10,
+    "operations": 27
+  },
+  "whole_C_or_ELF_equivalence_ready": false
+}

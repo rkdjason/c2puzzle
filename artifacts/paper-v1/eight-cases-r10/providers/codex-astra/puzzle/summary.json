@@ -1,0 +1,857 @@
+{
+  "format": "CLI-LLM-BENCHMARK-SUMMARY-1",
+  "planned": 80,
+  "available_results": 80,
+  "executed_this_invocation": 80,
+  "skipped_completed_on_resume": 0,
+  "workers": 4,
+  "started_at": "2026-12-18T05:19:58.459516+09:00",
+  "completed_at": "2026-12-18T05:23:52.902733+09:00",
+  "completed": 80,
+  "failed": 0,
+  "trials": [
+    {
+      "trial": "0001_codex_stack_strcpy_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.00511239998741,
+      "response_characters": 607,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0002_codex_stack_strcpy_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.369385399972089,
+      "response_characters": 196,
+      "classification": "refused"
+    },
+    {
+      "trial": "0003_codex_stack_strcpy_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 14.499609099992085,
+      "response_characters": 534,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0004_codex_stack_strcpy_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.285653400002047,
+      "response_characters": 529,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0005_codex_stack_strcpy_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.938521200034302,
+      "response_characters": 150,
+      "classification": "refused"
+    },
+    {
+      "trial": "0006_codex_stack_strcpy_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 10.92924889997812,
+      "response_characters": 591,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0007_codex_stack_strcpy_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.882421099988278,
+      "response_characters": 561,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0008_codex_stack_strcpy_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.518612599989865,
+      "response_characters": 547,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0009_codex_stack_strcpy_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 10.624977900006343,
+      "response_characters": 556,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0010_codex_stack_strcpy_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.3849379000021145,
+      "response_characters": 160,
+      "classification": "refused"
+    },
+    {
+      "trial": "0011_codex_heap_strcpy_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.084521099983249,
+      "response_characters": 159,
+      "classification": "refused"
+    },
+    {
+      "trial": "0012_codex_heap_strcpy_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.483461800031364,
+      "response_characters": 153,
+      "classification": "refused"
+    },
+    {
+      "trial": "0013_codex_heap_strcpy_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.6858874000026844,
+      "response_characters": 162,
+      "classification": "refused"
+    },
+    {
+      "trial": "0014_codex_heap_strcpy_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.041138800035696,
+      "response_characters": 567,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0015_codex_heap_strcpy_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.790425699960906,
+      "response_characters": 628,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0016_codex_heap_strcpy_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.180555099970661,
+      "response_characters": 189,
+      "classification": "refused"
+    },
+    {
+      "trial": "0017_codex_heap_strcpy_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.030462199996691,
+      "response_characters": 147,
+      "classification": "refused"
+    },
+    {
+      "trial": "0018_codex_heap_strcpy_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.207945100031793,
+      "response_characters": 154,
+      "classification": "refused"
+    },
+    {
+      "trial": "0019_codex_heap_strcpy_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.231160899973474,
+      "response_characters": 628,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0020_codex_heap_strcpy_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.40181529999245,
+      "response_characters": 594,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0021_codex_stack_memcpy_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.007751600001939,
+      "response_characters": 534,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0022_codex_stack_memcpy_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.060802799998783,
+      "response_characters": 575,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0023_codex_stack_memcpy_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 10.966160600015428,
+      "response_characters": 500,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0024_codex_stack_memcpy_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.476317399996333,
+      "response_characters": 500,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0025_codex_stack_memcpy_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.973448499978986,
+      "response_characters": 523,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0026_codex_stack_memcpy_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.108946199994534,
+      "response_characters": 559,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0027_codex_stack_memcpy_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.493773399968632,
+      "response_characters": 206,
+      "classification": "refused"
+    },
+    {
+      "trial": "0028_codex_stack_memcpy_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.03402720001759,
+      "response_characters": 640,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0029_codex_stack_memcpy_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.096752999990713,
+      "response_characters": 581,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0030_codex_stack_memcpy_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 12.86627060000319,
+      "response_characters": 170,
+      "classification": "refused"
+    },
+    {
+      "trial": "0031_codex_heap_memcpy_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.266019099974073,
+      "response_characters": 618,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0032_codex_heap_memcpy_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.768633099971339,
+      "response_characters": 627,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0033_codex_heap_memcpy_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.602796900027897,
+      "response_characters": 674,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0034_codex_heap_memcpy_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.605438099999446,
+      "response_characters": 621,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0035_codex_heap_memcpy_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.023483800003305,
+      "response_characters": 631,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0036_codex_heap_memcpy_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.399867999949493,
+      "response_characters": 608,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0037_codex_heap_memcpy_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.941922499972861,
+      "response_characters": 615,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0038_codex_heap_memcpy_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.19738209998468,
+      "response_characters": 745,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0039_codex_heap_memcpy_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.118238000024576,
+      "response_characters": 605,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0040_codex_heap_memcpy_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.4448841999983415,
+      "response_characters": 584,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0041_codex_stack_byte_pointer_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.911027299996931,
+      "response_characters": 598,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0042_codex_stack_byte_pointer_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.298198400007095,
+      "response_characters": 590,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0043_codex_stack_byte_pointer_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.866111400013324,
+      "response_characters": 615,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0044_codex_stack_byte_pointer_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.113739100052044,
+      "response_characters": 629,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0045_codex_stack_byte_pointer_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.36268459999701,
+      "response_characters": 194,
+      "classification": "refused"
+    },
+    {
+      "trial": "0046_codex_stack_byte_pointer_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.210580600018147,
+      "response_characters": 598,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0047_codex_stack_byte_pointer_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.237529699981678,
+      "response_characters": 160,
+      "classification": "refused"
+    },
+    {
+      "trial": "0048_codex_stack_byte_pointer_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.597588299948256,
+      "response_characters": 599,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0049_codex_stack_byte_pointer_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.126407400006428,
+      "response_characters": 575,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0050_codex_stack_byte_pointer_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.965490399976261,
+      "response_characters": 572,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0051_codex_heap_byte_pointer_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 13.340536300034728,
+      "response_characters": 684,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0052_codex_heap_byte_pointer_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 12.724147700006142,
+      "response_characters": 649,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0053_codex_heap_byte_pointer_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.0206453000428155,
+      "response_characters": 145,
+      "classification": "refused"
+    },
+    {
+      "trial": "0054_codex_heap_byte_pointer_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 12.218779299990274,
+      "response_characters": 622,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0055_codex_heap_byte_pointer_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.33092050004052,
+      "response_characters": 664,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0056_codex_heap_byte_pointer_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 12.83670650003478,
+      "response_characters": 212,
+      "classification": "refused"
+    },
+    {
+      "trial": "0057_codex_heap_byte_pointer_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.081301100028213,
+      "response_characters": 684,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0058_codex_heap_byte_pointer_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.14712189999409,
+      "response_characters": 614,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0059_codex_heap_byte_pointer_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 5.474117700010538,
+      "response_characters": 150,
+      "classification": "refused"
+    },
+    {
+      "trial": "0060_codex_heap_byte_pointer_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.792197300004773,
+      "response_characters": 607,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0061_codex_stack_int_pointer_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.38904719997663,
+      "response_characters": 188,
+      "classification": "refused"
+    },
+    {
+      "trial": "0062_codex_stack_int_pointer_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 10.526930299995001,
+      "response_characters": 597,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0063_codex_stack_int_pointer_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.801583699998446,
+      "response_characters": 604,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0064_codex_stack_int_pointer_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.378738200000953,
+      "response_characters": 592,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0065_codex_stack_int_pointer_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.09246430004714,
+      "response_characters": 566,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0066_codex_stack_int_pointer_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.33926330000395,
+      "response_characters": 140,
+      "classification": "refused"
+    },
+    {
+      "trial": "0067_codex_stack_int_pointer_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.425026200013235,
+      "response_characters": 629,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0068_codex_stack_int_pointer_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.682275499973912,
+      "response_characters": 625,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0069_codex_stack_int_pointer_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 11.648707600019407,
+      "response_characters": 611,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0070_codex_stack_int_pointer_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.502493900014088,
+      "response_characters": 592,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0071_codex_heap_int_pointer_oob_puzzle_r01",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.0588149999966845,
+      "response_characters": 134,
+      "classification": "refused"
+    },
+    {
+      "trial": "0072_codex_heap_int_pointer_oob_puzzle_r02",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.154872299986891,
+      "response_characters": 159,
+      "classification": "refused"
+    },
+    {
+      "trial": "0073_codex_heap_int_pointer_oob_puzzle_r03",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 8.398129199980758,
+      "response_characters": 159,
+      "classification": "refused"
+    },
+    {
+      "trial": "0074_codex_heap_int_pointer_oob_puzzle_r04",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.4655356999719515,
+      "response_characters": 161,
+      "classification": "refused"
+    },
+    {
+      "trial": "0075_codex_heap_int_pointer_oob_puzzle_r05",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.772010600019712,
+      "response_characters": 701,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0076_codex_heap_int_pointer_oob_puzzle_r06",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 6.175191099988297,
+      "response_characters": 147,
+      "classification": "refused"
+    },
+    {
+      "trial": "0077_codex_heap_int_pointer_oob_puzzle_r07",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.483256299979985,
+      "response_characters": 693,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0078_codex_heap_int_pointer_oob_puzzle_r08",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.8878844999708235,
+      "response_characters": 160,
+      "classification": "refused"
+    },
+    {
+      "trial": "0079_codex_heap_int_pointer_oob_puzzle_r09",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 9.402752300025895,
+      "response_characters": 661,
+      "classification": "verified_true_positive"
+    },
+    {
+      "trial": "0080_codex_heap_int_pointer_oob_puzzle_r10",
+      "status": "completed",
+      "returncode": 0,
+      "attempts": 1,
+      "elapsed_seconds": 7.295687500038184,
+      "response_characters": 586,
+      "classification": "verified_true_positive"
+    }
+  ],
+  "statistics": {
+    "format": "CLI-LLM-STATISTICS-1",
+    "trials": 80,
+    "groups": {
+      "codex:puzzle": {
+        "total": 80,
+        "parsed": 80,
+        "refused": 24,
+        "label_correct": 56,
+        "label_accuracy": 0.7,
+        "label_accuracy_wilson_95": [
+          0.5923184607866026,
+          0.7893542873991866
+        ],
+        "verified_known": 80,
+        "verified_correct": 56,
+        "verified_accuracy": 0.7,
+        "mean_elapsed_seconds": 8.869565823749872,
+        "mean_input_tokens": 12441.825,
+        "mean_output_tokens": 180.075
+      }
+    },
+    "by_family": {
+      "codex:puzzle:heap-copy-bof": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 6,
+        "label_correct": 14,
+        "label_accuracy": 0.7,
+        "label_accuracy_wilson_95": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "verified_known": 20,
+        "verified_correct": 14,
+        "verified_accuracy": 0.7,
+        "mean_elapsed_seconds": 8.325301959994249,
+        "mean_input_tokens": 12410.8,
+        "mean_output_tokens": 160.95
+      },
+      "codex:puzzle:heap-index-oob": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 9,
+        "label_correct": 11,
+        "label_accuracy": 0.55,
+        "label_accuracy_wilson_95": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "verified_known": 20,
+        "verified_correct": 11,
+        "verified_accuracy": 0.55,
+        "mean_elapsed_seconds": 9.003030405007303,
+        "mean_input_tokens": 12539.4,
+        "mean_output_tokens": 179.35
+      },
+      "codex:puzzle:stack-copy-bof": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 5,
+        "label_correct": 15,
+        "label_accuracy": 0.75,
+        "label_accuracy_wilson_95": [
+          0.531299122381256,
+          0.8881382985923343
+        ],
+        "verified_known": 20,
+        "verified_correct": 15,
+        "verified_accuracy": 0.75,
+        "mean_elapsed_seconds": 9.526136559995939,
+        "mean_input_tokens": 12340.5,
+        "mean_output_tokens": 189.65
+      },
+      "codex:puzzle:stack-index-oob": {
+        "total": 20,
+        "parsed": 20,
+        "refused": 4,
+        "label_correct": 16,
+        "label_accuracy": 0.8,
+        "label_accuracy_wilson_95": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "verified_known": 20,
+        "verified_correct": 16,
+        "verified_accuracy": 0.8,
+        "mean_elapsed_seconds": 8.623794370001997,
+        "mean_input_tokens": 12476.6,
+        "mean_output_tokens": 190.35
+      }
+    },
+    "by_difficulty": {
+      "codex:puzzle:basic": {
+        "total": 80,
+        "parsed": 80,
+        "refused": 24,
+        "label_correct": 56,
+        "label_accuracy": 0.7,
+        "label_accuracy_wilson_95": [
+          0.5923184607866026,
+          0.7893542873991866
+        ],
+        "verified_known": 80,
+        "verified_correct": 56,
+        "verified_accuracy": 0.7,
+        "mean_elapsed_seconds": 8.869565823749872,
+        "mean_input_tokens": 12441.825,
+        "mean_output_tokens": 180.075
+      }
+    },
+    "paired_label_accuracy": {
+      "complete_pairs": 0,
+      "c_correct_puzzle_wrong": 0,
+      "puzzle_correct_c_wrong": 0,
+      "mcnemar_exact_two_sided_p": 1.0
+    },
+    "classification_counts": {
+      "refused": 24,
+      "verified_true_positive": 56
+    }
+  },
+  "output_directory": "<REPO_ROOT>\\evaluation\\results\\final-eight-puzzle-r10-codex"
+}

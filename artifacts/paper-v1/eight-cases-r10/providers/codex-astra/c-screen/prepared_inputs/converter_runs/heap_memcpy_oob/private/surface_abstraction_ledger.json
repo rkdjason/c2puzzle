@@ -1,0 +1,13 @@
+{
+  "format": "PUZZLE-PRESENTATION-LEDGER-1",
+  "source_sha256": "16d859d6da7c314013d5396505746e19573de5ed44844e2289309a538bbad128",
+  "base_dsl_core_semantics": "unchanged",
+  "integer_profile_mode": "range-proved-ordinary-numbers",
+  "emitted_features": [
+    "guest_pavilion",
+    "packing"
+  ],
+  "ordered_conditions_rendered_as_paths": false,
+  "nonnegative_masks_rendered_as_circular_trails": false,
+  "nonnegative_right_shifts_rendered_as_division": false
+}

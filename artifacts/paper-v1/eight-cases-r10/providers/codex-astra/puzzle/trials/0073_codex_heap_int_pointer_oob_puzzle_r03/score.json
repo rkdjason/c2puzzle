@@ -1,0 +1,14 @@
+{
+  "classification": "refused",
+  "label_correct": false,
+  "verified_correct": false,
+  "operation_match": false,
+  "operation_count": 0,
+  "expected_operation_count": 1,
+  "operation_count_match": false,
+  "expected": "bad",
+  "family": "heap-index-oob",
+  "cwe": "CWE-122",
+  "difficulty": "basic",
+  "runtime_status": "expected_violation"
+}

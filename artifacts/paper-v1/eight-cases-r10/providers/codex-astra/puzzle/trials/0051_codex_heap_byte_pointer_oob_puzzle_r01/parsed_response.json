@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-01 — Set down the festival piece at FOX GUIDE's chosen site.",
+        "witness_stdin": "8\n",
+        "derivation": "The offering 8 passes Turn-03's inclusive range check of 0 through 10. Turn-02 raises an available pavilion with 8 marked sites, numbered 0 through 7 from the entrance. FOX GUIDE starts at position 0, so advancing 8 steps reaches position 8, beyond the far edge. Placing the one-site piece there breaks the placement rule."
+      }
+    ],
+    "summary": "Turn-01 is the only reachable first broken Turn. Offerings 8, 9, and 10 cause the invalid placement. Offerings 0 through 7 complete safely, and other offerings terminate before placement."
+  }
+}

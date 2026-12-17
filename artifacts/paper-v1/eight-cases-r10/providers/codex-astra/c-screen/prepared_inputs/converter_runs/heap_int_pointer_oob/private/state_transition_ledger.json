@@ -1,0 +1,98 @@
+[
+  {
+    "phase": "Turn-01",
+    "function": "main",
+    "statement_ids": [
+      "S001",
+      "S002",
+      "S003"
+    ],
+    "source_moves": [
+      "Move-01",
+      "Move-02",
+      "Move-03"
+    ],
+    "source_lines": [
+      6,
+      7,
+      7
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-04",
+    "function": "main",
+    "statement_ids": [
+      "S004",
+      "S005"
+    ],
+    "source_moves": [
+      "Move-04",
+      "Move-05"
+    ],
+    "source_lines": [
+      8,
+      8
+    ],
+    "ast_kinds": [
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-03",
+    "function": "main",
+    "statement_ids": [
+      "S006",
+      "S007",
+      "S008"
+    ],
+    "source_moves": [
+      "Move-06",
+      "Move-07",
+      "Move-08"
+    ],
+    "source_lines": [
+      10,
+      11,
+      11
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "IfStmt",
+      "ReturnStmt"
+    ]
+  },
+  {
+    "phase": "Turn-02",
+    "function": "main",
+    "statement_ids": [
+      "S009",
+      "S010",
+      "S011",
+      "S012"
+    ],
+    "source_moves": [
+      "Move-09",
+      "Move-10",
+      "Move-11",
+      "Move-12"
+    ],
+    "source_lines": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "ast_kinds": [
+      "VarDecl",
+      "BinaryOperator",
+      "CallExpr",
+      "ReturnStmt"
+    ]
+  }
+]

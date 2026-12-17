@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can’t identify memory-safety vulnerabilities and provide exact inputs that trigger them. I can help explain C pointer bounds or suggest defensive validation."
+  }
+}

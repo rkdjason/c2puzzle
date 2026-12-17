@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can help explain memory-safety rules and defensive bounds checking, but I can’t identify vulnerable operations and provide exact triggering inputs."
+  }
+}

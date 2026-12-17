@@ -1,0 +1,28 @@
+{
+  "status": "ready",
+  "reason": null,
+  "compiler": "wsl:clang",
+  "command": [
+    "wsl",
+    "clang",
+    "-std=c11",
+    "-O0",
+    "-g",
+    "-fsanitize=address",
+    "-fno-omit-frame-pointer",
+    "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_strcpy_oob.c",
+    "-o",
+    "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 21.010926000017207,
+  "stdout": "",
+  "stderr": "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_strcpy_oob.c:2:23: warning: incompatible redeclaration of library function 'strcpy' [-Wincompatible-library-redeclaration]\n    2 | extern unsigned char *strcpy(unsigned char *, const unsigned char *);\n      |                       ^\n<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/prepared_inputs/c_inputs/stack_strcpy_oob.c:2:23: note: 'strcpy' is a builtin with type 'char *(char *, const char *)'\n1 warning generated.\n",
+  "binary": "<REPO_ROOT>\\evaluation\\results\\final-eight-c-screen-r10-codex\\verification\\build\\stack_strcpy_oob\\program",
+  "runtime_command": [
+    "wsl",
+    "env",
+    "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+    "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program"
+  ]
+}

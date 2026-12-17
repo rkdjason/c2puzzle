@@ -1,0 +1,20 @@
+{
+  "status": "expected_violation",
+  "witness_stdin": "AAAAAAAAAAAAAAA\n",
+  "command": [
+    "wsl",
+    "env",
+    "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+    "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program"
+  ],
+  "returncode": 134,
+  "elapsed_seconds": 3.518109299999196,
+  "expected_asan": [
+    "stack-buffer-overflow"
+  ],
+  "observed_asan": [
+    "stack-buffer-overflow"
+  ],
+  "stdout": "",
+  "stderr": "=================================================================\n==249342==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f6bcf000048 at pc 0x556ef8c12d74 bp 0x7fffb66c3f10 sp 0x7fffb66c36c8\nWRITE of size 16 at 0x7f6bcf000048 thread T0\n    #0 0x556ef8c12d73  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0xadd73) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n    #1 0x556ef8c69848  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0x104848) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n    #2 0x7f6bd0d471c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x7f6bd0d4728a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #4 0x556ef8b90344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0x2b344) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n\nAddress 0x7f6bcf000048 is located in stack of thread T0 at offset 72 in frame\n    #0 0x556ef8c6973f  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0x10473f) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017)\n\n  This frame has 2 object(s):\n    [32, 48) 'source' (line 5)\n    [64, 72) 'destination' (line 6) <== Memory access at offset 72 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_strcpy_oob/program+0xadd73) (BuildId: 1be45d2436546c7fb7b19f81ea9655ab78280017) \nShadow bytes around the buggy address:\n  0x7f6bcefffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bcefffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bcefffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bceffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bceffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7f6bcf000000: f1 f1 f1 f1 00 00 f2 f2 00[f3]f3 f3 00 00 00 00\n  0x7f6bcf000080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bcf000100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bcf000180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bcf000200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7f6bcf000280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249342==ABORTING\n"
+}

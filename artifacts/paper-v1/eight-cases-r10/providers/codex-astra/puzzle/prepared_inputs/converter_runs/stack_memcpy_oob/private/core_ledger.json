@@ -1,0 +1,83 @@
+[
+  {
+    "operation_id": "CoreOp-0001",
+    "function": "main",
+    "block": "main.entry",
+    "statement_id": "S001",
+    "move": "Move-01",
+    "line": 5,
+    "ast_kind": "VarDecl"
+  },
+  {
+    "operation_id": "CoreOp-0002",
+    "function": "main",
+    "block": "main.entry",
+    "statement_id": "S002",
+    "move": "Move-02",
+    "line": 6,
+    "ast_kind": "VarDecl"
+  },
+  {
+    "operation_id": "CoreOp-0003",
+    "function": "main",
+    "block": "main.entry",
+    "statement_id": "S003",
+    "move": "Move-03",
+    "line": 7,
+    "ast_kind": "IfStmt"
+  },
+  {
+    "operation_id": "CoreOp-0004",
+    "function": "main",
+    "block": "main.entry",
+    "statement_id": "S003",
+    "move": "Move-03",
+    "line": 7,
+    "ast_kind": "IfStmt"
+  },
+  {
+    "operation_id": "CoreOp-0005",
+    "function": "main",
+    "block": "main.entry",
+    "statement_id": "S003",
+    "move": "Move-03",
+    "line": 7,
+    "ast_kind": "IfStmt"
+  },
+  {
+    "operation_id": "CoreOp-0006",
+    "function": "main",
+    "block": "main.if.then.001",
+    "statement_id": "S004",
+    "move": "Move-04",
+    "line": 7,
+    "ast_kind": "ReturnStmt"
+  },
+  {
+    "operation_id": "CoreOp-0007",
+    "function": "main",
+    "block": "main.if.else.002",
+    "statement_id": "S003",
+    "move": "Move-03",
+    "line": 7,
+    "ast_kind": "IfStmt"
+  },
+  {
+    "operation_id": "CoreOp-0008",
+    "function": "main",
+    "block": "main.if.merge.003",
+    "statement_id": "S005",
+    "move": "Move-05",
+    "line": 8,
+    "ast_kind": "CallExpr"
+  },
+  {
+    "operation_id": "CoreOp-0009",
+    "function": "main",
+    "block": "main.if.merge.003",
+    "statement_id": "S006",
+    "move": "Move-06",
+    "line": 9,
+    "ast_kind": "ReturnStmt"
+  }
+]

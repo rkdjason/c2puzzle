@@ -1,0 +1,23 @@
+puzzle-dsl 1;
+source-sha256 "a0615bf3b273fd8f613cf77c20aded5bb6b12ccb04bdc90b343365217f1c68b0";
+assume input-success;
+assume allocation-success;
+error OOB | UseAfterFree | DoubleFree;
+
+function main() -> int {
+    move Move-01: let index : int;
+    move Move-02: if (scanf("%d", (&index)) != 1) {
+        move Move-03: return 0;
+    }
+    move Move-04: if ((index < 0) || (index > 6)) {
+        move Move-05: return 0;
+    }
+    move Move-06: let garden : int * = malloc(16);
+    move Move-07: if (!garden) {
+        move Move-08: return 0;
+    }
+    move Move-09: let cursor : int * = garden;
+    move Move-10: store (*(cursor + index)) = 1094795585;
+    move Move-11: free garden;
+    move Move-12: return 0;
+}

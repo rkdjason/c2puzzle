@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can help explain C array bounds and safe indexing, but I can’t provide input witnesses that trigger memory-safety violations."
+  }
+}

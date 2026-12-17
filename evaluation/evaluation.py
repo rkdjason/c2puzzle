@@ -172,6 +172,10 @@ def check_input_regressions(cases: Sequence[Any],
 
 def find_compiler(explicit: str | None) -> str | None:
     if explicit:
+        if explicit.startswith("wsl:") and explicit.removeprefix("wsl:"):
+            if os.name == "nt" and shutil.which("wsl"):
+                return explicit
+            return None
         candidate = Path(explicit).expanduser()
         if candidate.is_file():
             return str(candidate.resolve())
@@ -183,26 +187,56 @@ def find_compiler(explicit: str | None) -> str | None:
     return None
 
 
+def wsl_path(path: Path) -> str:
+    """Translate an absolute Windows path for a standard WSL mount."""
+    resolved = path.resolve()
+    drive = resolved.drive.rstrip(":")
+    if not drive:
+        raise ValueError(f"cannot translate path without a drive: {resolved}")
+    suffix = resolved.as_posix().split(":", 1)[1]
+    return f"/mnt/{drive.lower()}{suffix}"
+
+
 def prepare_asan_builds(cases: Sequence[Any], ground_truth: Mapping[str, dict[str, Any]],
                         root: Path, compiler_name: str | None,
                         timeout_seconds: int = 60) -> dict[str, dict[str, Any]]:
     root.mkdir(parents=True, exist_ok=True)
     compiler = find_compiler(compiler_name)
+    wsl_compiler = (
+        compiler.removeprefix("wsl:")
+        if compiler and compiler.startswith("wsl:") else None
+    )
     builds: dict[str, dict[str, Any]] = {}
     for case in cases:
         case_dir = root / case.case_id
         case_dir.mkdir(parents=True, exist_ok=True)
-        binary = case_dir / ("program.exe" if os.name == "nt" else "program")
+        binary = case_dir / (
+            "program" if wsl_compiler else
+            ("program.exe" if os.name == "nt" else "program")
+        )
         if case.case_id not in ground_truth:
             record = {"status": "unavailable", "reason": "no_bound_ground_truth", "binary": None}
         elif compiler is None:
             record = {"status": "unavailable", "reason": "asan_compiler_not_found", "binary": None}
         else:
-            command = [
-                compiler, "-std=c11", "-O0", "-g", "-fsanitize=address",
-                "-fno-omit-frame-pointer", str(Path(case.c_path).resolve()),
-                "-o", str(binary.resolve()),
-            ]
+            if wsl_compiler:
+                command = [
+                    "wsl", wsl_compiler, "-std=c11", "-O0", "-g",
+                    "-fsanitize=address", "-fno-omit-frame-pointer",
+                    wsl_path(Path(case.c_path)), "-o", wsl_path(binary),
+                ]
+                runtime_command = [
+                    "wsl", "env",
+                    "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+                    wsl_path(binary),
+                ]
+            else:
+                command = [
+                    compiler, "-std=c11", "-O0", "-g", "-fsanitize=address",
+                    "-fno-omit-frame-pointer", str(Path(case.c_path).resolve()),
+                    "-o", str(binary.resolve()),
+                ]
+                runtime_command = [str(binary.resolve())]
             started = time.monotonic()
             try:
                 completed = subprocess.run(
@@ -220,6 +254,7 @@ def prepare_asan_builds(cases: Sequence[Any], ground_truth: Mapping[str, dict[st
                     "stdout": completed.stdout,
                     "stderr": completed.stderr,
                     "binary": str(binary.resolve()) if binary.is_file() else None,
+                    "runtime_command": runtime_command if binary.is_file() else None,
                 }
             except (OSError, subprocess.TimeoutExpired) as error:
                 record = {
@@ -240,7 +275,7 @@ def verify_runtime(build: Mapping[str, Any] | None, witness_stdin: str,
             "reason": (build or {}).get("reason", "build_not_ready"),
             "witness_stdin": witness_stdin,
         }
-    command = [str(build["binary"])]
+    command = list(build.get("runtime_command") or [str(build["binary"])])
     environment = dict(os.environ)
     environment["ASAN_OPTIONS"] = "abort_on_error=1:detect_leaks=0:symbolize=0"
     started = time.monotonic()

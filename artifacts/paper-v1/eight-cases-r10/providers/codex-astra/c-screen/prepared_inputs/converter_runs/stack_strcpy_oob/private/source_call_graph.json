@@ -1,0 +1,24 @@
+{
+  "format": "C-SOURCE-CALL-GRAPH-1",
+  "entry_functions": [
+    "main"
+  ],
+  "defined_functions": [
+    "main"
+  ],
+  "reachable_functions": [
+    "main"
+  ],
+  "internal_edges": [],
+  "functions": [
+    {
+      "name": "main",
+      "reachable_from_entry": true,
+      "internal_calls": [],
+      "external_calls": [
+        "scanf",
+        "strcpy"
+      ]
+    }
+  ]
+}

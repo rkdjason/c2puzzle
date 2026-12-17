@@ -1,0 +1,19 @@
+puzzle-dsl 1;
+source-sha256 "16d859d6da7c314013d5396505746e19573de5ed44844e2289309a538bbad128";
+assume input-success;
+assume allocation-success;
+error OOB | UseAfterFree | DoubleFree;
+
+function main() -> int {
+    move Move-01: let source : unsigned char[12];
+    move Move-02: if (scanf("%11s", source) != 1) {
+        move Move-03: return 0;
+    }
+    move Move-04: let destination : unsigned char * = malloc(8);
+    move Move-05: if (!destination) {
+        move Move-06: return 0;
+    }
+    move Move-07: eval memcpy(destination, source, 12);
+    move Move-08: free destination;
+    move Move-09: return 0;
+}

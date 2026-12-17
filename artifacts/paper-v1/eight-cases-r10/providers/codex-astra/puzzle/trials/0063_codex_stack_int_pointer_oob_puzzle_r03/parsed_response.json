@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-02 — placing the festival piece in AMBER PAVILION",
+        "witness_stdin": "4\n",
+        "derivation": "Turn-01 accepts 4. Turn-03 permits offerings from 0 through 6. Turn-02 places a four-site piece starting at offset 4 × 4 = 16, covering offsets 16 through 19. The pavilion contains only offsets 0 through 15, so the placement breaks the boundary rule."
+      }
+    ],
+    "summary": "Turn-02 is the only possible first broken Turn. Offerings 0 through 3 fit, offerings 4 through 6 exceed the pavilion boundary, and all other offerings terminate the journey before placement."
+  }
+}

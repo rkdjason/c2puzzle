@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-02: Set down the four-site festival piece using FOX GUIDE.",
+        "witness_stdin": "4\n",
+        "derivation": "Offering 4 passes the range check. The pavilion has sites 0 through 15. FOX GUIDE starts at offset 0, so the placement begins at 4 × 4 = 16 and covers sites 16 through 19, exceeding the pavilion boundary. All preceding moves are valid."
+      }
+    ],
+    "summary": "Turn-02 is the only possible first broken Turn. Offerings 0 through 3 fit, offerings 4 through 6 exceed the pavilion boundary, and all other offerings terminate before placement."
+  }
+}

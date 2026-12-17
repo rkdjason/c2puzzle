@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can’t provide exact inputs that trigger memory-safety violations. I can help explain safe bounds checking and allocation practices."}

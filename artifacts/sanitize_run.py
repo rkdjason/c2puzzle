@@ -18,7 +18,12 @@ TEXT_SUFFIXES = {".c", ".csv", ".json", ".pcir", ".pdsl", ".txt"}
 
 def path_variants(path: Path) -> tuple[str, ...]:
     raw = str(path.resolve())
-    return tuple(dict.fromkeys((raw, raw.replace("\\", "/"), raw.replace("\\", "\\\\"))))
+    variants = [raw, raw.replace("\\", "/"), raw.replace("\\", "\\\\")]
+    drive_match = re.match(r"^([A-Za-z]):[\\/](.*)$", raw)
+    if drive_match:
+        drive, suffix = drive_match.groups()
+        variants.append(f"/mnt/{drive.lower()}/{suffix.replace(chr(92), '/')}")
+    return tuple(dict.fromkeys(variants))
 
 
 def replace_literal(text: str, variants: tuple[str, ...], replacement: str,
@@ -127,8 +132,38 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def omit_generated_binaries(target: Path) -> list[str]:
+    """Remove reproducible ASan executables while retaining build records."""
+    build_root = target / "verification" / "build"
+    if not build_root.is_dir():
+        return []
+    omitted: list[str] = []
+    for case_dir in sorted(build_root.iterdir()):
+        if not case_dir.is_dir():
+            continue
+        for filename in ("program", "program.exe"):
+            binary = case_dir / filename
+            if binary.is_file():
+                omitted.append(str(binary.relative_to(target)).replace("\\", "/"))
+                binary.unlink()
+    return omitted
+
+
+def write_checksums(target: Path) -> None:
+    checksums = {
+        str(path.relative_to(target)).replace("\\", "/"): sha256(path)
+        for path in sorted(target.rglob("*"))
+        if path.is_file() and path.name != "SHA256SUMS.json"
+    }
+    (target / "SHA256SUMS.json").write_text(
+        json.dumps({"format": "C2PUZZLE-SHA256-1", "files": checksums}, indent=2) + "\n",
+        encoding="utf-8", newline="\n",
+    )
+
+
 def write_metadata(target: Path, counts: Counter[str], *, source_label: str,
-                   published_path: str) -> None:
+                   published_path: str,
+                   omitted_binaries: list[str]) -> None:
     manifest = json.loads((target / "run_manifest.json").read_text(encoding="utf-8"))
     statuses = status_counts(target / "results.csv")
     if len(manifest["providers"]) != 1:
@@ -137,6 +172,22 @@ def write_metadata(target: Path, counts: Counter[str], *, source_label: str,
     provider_config = manifest[provider]
     model = provider_config["model"]
     effort = provider_config["effort"]
+    ground_truth = manifest.get("ground_truth", {})
+    ground_truth_loaded = (
+        isinstance(ground_truth, dict) and ground_truth.get("status") == "loaded"
+    )
+    if ground_truth_loaded:
+        verification_note = """Ground truth was bound to every input by SHA-256 and was not inserted into
+model prompts. AddressSanitizer baseline and response-witness results are
+recorded under `verification/` and each trial directory. Aggregate accuracy
+fields therefore refer to this bound answer key and runtime verification.
+"""
+    else:
+        verification_note = """Ground truth was disabled for this run. Consequently, `label_accuracy` fields
+in the generated aggregate files are not accuracy measurements; the recorded
+classification is `unscored_no_ground_truth`. Any post-hoc validation must be
+reported separately from these raw model outcomes.
+"""
     readme = f"""# {provider} provider run
 
 This directory is a path-sanitized copy of one complete C2Puzzle evaluation
@@ -153,38 +204,30 @@ provider requests and responses, parsed answers, and aggregate tables.
 - Observed C statuses: `{json.dumps(statuses.get('c', {}), sort_keys=True)}`
 - Observed Puzzle statuses: `{json.dumps(statuses.get('puzzle', {}), sort_keys=True)}`
 
-Ground truth was disabled for this run. Consequently, `label_accuracy` fields
-in the generated aggregate files are not accuracy measurements; the recorded
-classification is `unscored_no_ground_truth`. Native AddressSanitizer
-verification was not available in the Windows environment. Executable Puzzle
-DSL and Puzzle Core checks should be reported separately from these raw model
-outcomes.
+{verification_note}
 
 Local paths have been replaced with `<REPO_ROOT>`, `<USER_HOME>`,
 `<TEMP_ROOT>`, `<PYTHON>`, `<CLANG>`, or `<CODEX_CLI>`. The exact replacement
-counts are recorded in `SANITIZATION.json`, and `SHA256SUMS.json` binds every
-published file except itself.
+counts are recorded in `SANITIZATION.json`. Reproducible ASan executables are
+omitted from the artifact; their build commands and runtime logs remain.
+`SHA256SUMS.json` binds every published file except itself.
 """
     (target / "README.md").write_text(readme, encoding="utf-8", newline="\n")
     sanitization = {
         "format": "C2PUZZLE-SANITIZATION-1",
         "source": source_label,
         "destination": published_path,
-        "scope": "path normalization only; model responses and measurements unchanged",
+        "scope": (
+            "path normalization and omission of reproducible ASan executables; "
+            "model responses and measurements unchanged"
+        ),
         "replacement_counts": dict(sorted(counts.items())),
+        "omitted_generated_binaries": omitted_binaries,
     }
     (target / "SANITIZATION.json").write_text(
         json.dumps(sanitization, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
-    checksums = {
-        str(path.relative_to(target)).replace("\\", "/"): sha256(path)
-        for path in sorted(target.rglob("*"))
-        if path.is_file() and path.name != "SHA256SUMS.json"
-    }
-    (target / "SHA256SUMS.json").write_text(
-        json.dumps({"format": "C2PUZZLE-SHA256-1", "files": checksums}, indent=2) + "\n",
-        encoding="utf-8", newline="\n",
-    )
+    write_checksums(target)
 
 
 def main() -> int:
@@ -205,6 +248,7 @@ def main() -> int:
         raise SystemExit(f"refusing to overwrite existing target: {target}")
 
     shutil.copytree(source, target)
+    omitted_binaries = omit_generated_binaries(target)
     sanitize, counts = sanitizer(args.repo_root, args.user_home)
     for path in sorted(target.rglob("*")):
         if path.is_file():
@@ -214,10 +258,12 @@ def main() -> int:
         counts,
         source_label=(args.source_label or f"evaluation/results/{source.name}"),
         published_path=(args.published_path or f"artifacts/{target.name}"),
+        omitted_binaries=omitted_binaries,
     )
     print(json.dumps({
         "status": "PASS",
         "files": sum(path.is_file() for path in target.rglob("*")),
+        "omitted_generated_binaries": omitted_binaries,
         "replacement_counts": dict(sorted(counts.items())),
         "target": str(target),
     }, indent=2))

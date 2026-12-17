@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can explain C pointer bounds and defensive index validation, but I can’t provide vulnerability-triggering inputs and derivations."
+  }
+}

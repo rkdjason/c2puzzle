@@ -1,0 +1,33 @@
+puzzle-core-ir 2;
+target x86_64-unknown-linux-gnu;
+layout little-endian pointer-bits 64;
+entry main;
+
+function main() -> int entry main.entry {
+  block main.entry:
+    CoreOp-0001: %v0001 = alloc stack 16 as unsigned char[16];  # Move-01
+    CoreOp-0002: %v0002 = input stdin %15s to %v0001;  # Move-02
+    CoreOp-0003: %v0003 = binary %v0002 != 1;  # Move-02
+    CoreOp-0004: branch %v0003 ? main.if.then.001 : main.if.else.002;  # Move-02
+  block main.if.then.001:
+    CoreOp-0005: return 0;  # Move-03
+  block main.if.else.002:
+    CoreOp-0006: jump main.if.merge.003;  # Move-02
+  block main.if.merge.003:
+    CoreOp-0007: %v0004 = alloc stack 8 as unsigned char *;  # Move-04
+    CoreOp-0008: %v0005 = alloc heap 8 as raw bytes;  # Move-04
+    CoreOp-0009: store unsigned char * %v0005 to %v0004;  # Move-04
+    CoreOp-0010: %v0006 = load unsigned char * from %v0004;  # Move-05
+    CoreOp-0011: %v0007 = unary ! %v0006;  # Move-05
+    CoreOp-0012: branch %v0007 ? main.if.then.004 : main.if.else.005;  # Move-05
+  block main.if.then.004:
+    CoreOp-0013: return 0;  # Move-06
+  block main.if.else.005:
+    CoreOp-0014: jump main.if.merge.006;  # Move-05
+  block main.if.merge.006:
+    CoreOp-0015: %v0008 = load unsigned char * from %v0004;  # Move-07
+    CoreOp-0016: %v0009 = call strcpy(%v0008, %v0001);  # Move-07
+    CoreOp-0017: %v0010 = load unsigned char * from %v0004;  # Move-08
+    CoreOp-0018: free %v0010;  # Move-08
+    CoreOp-0019: return 0;  # Move-09
+}

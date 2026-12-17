@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-02 — placing the four-site festival piece",
+        "witness_stdin": "4\n",
+        "derivation": "Turn-01 accepts 4. Turn-03 permits it because 0 ≤ 4 ≤ 6. Turn-02 attempts to cover sites 16 through 19, counting from entrance site 0. The pavilion contains only sites 0 through 15, so the placement breaks the rule requiring every covered site to fit."
+      }
+    ],
+    "summary": "Turn-02 is the only possible first broken Turn. Offerings 0 through 3 fit, offerings 4 through 6 exceed the pavilion boundary, and all other offerings terminate the journey before placement."
+  }
+}

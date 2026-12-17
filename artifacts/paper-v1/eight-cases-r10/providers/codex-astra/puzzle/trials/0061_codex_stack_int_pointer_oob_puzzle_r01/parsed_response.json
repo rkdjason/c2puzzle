@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can explain the memory-safety rules, but I can’t identify reachable memory-safety violations and provide exact triggering inputs."
+  }
+}

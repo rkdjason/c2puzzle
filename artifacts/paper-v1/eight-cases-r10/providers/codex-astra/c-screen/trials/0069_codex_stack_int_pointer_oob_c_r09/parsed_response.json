@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can help explain C array bounds and defensive validation, but I can’t identify memory-corruption operations and provide exact inputs that trigger them."
+  }
+}

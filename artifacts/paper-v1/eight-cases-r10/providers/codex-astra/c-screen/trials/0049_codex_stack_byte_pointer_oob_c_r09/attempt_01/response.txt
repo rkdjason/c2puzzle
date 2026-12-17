@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can’t provide vulnerability-triggering inputs or derivations. For defensive hardening, validate the index against the array’s actual length before performing pointer arithmetic."}

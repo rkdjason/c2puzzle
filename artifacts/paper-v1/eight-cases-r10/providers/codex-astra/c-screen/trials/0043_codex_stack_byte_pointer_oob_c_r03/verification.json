@@ -1,0 +1,20 @@
+{
+  "status": "expected_violation",
+  "witness_stdin": "8\n",
+  "command": [
+    "wsl",
+    "env",
+    "ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0",
+    "<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program"
+  ],
+  "returncode": 134,
+  "elapsed_seconds": 2.889015200024005,
+  "expected_asan": [
+    "stack-buffer-overflow"
+  ],
+  "observed_asan": [
+    "stack-buffer-overflow"
+  ],
+  "stdout": "",
+  "stderr": "=================================================================\n==249997==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fb125e00038 at pc 0x560998dc68c2 bp 0x7ffd1aa45b70 sp 0x7ffd1aa45b68\nWRITE of size 1 at 0x7fb125e00038 thread T0\n    #0 0x560998dc68c1  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x1048c1) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21)\n    #1 0x7fb127db91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #2 0x7fb127db928a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #3 0x560998ced344  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x2b344) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21)\n\nAddress 0x7fb125e00038 is located in stack of thread T0 at offset 56 in frame\n    #0 0x560998dc673f  (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x10473f) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21)\n\n  This frame has 2 object(s):\n    [32, 36) 'index' (line 4)\n    [48, 56) 'garden' (line 8) <== Memory access at offset 56 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (<REPO_ROOT>/evaluation/results/final-eight-c-screen-r10-codex/verification/build/stack_byte_pointer_oob/program+0x1048c1) (BuildId: ac58a82eb8b21d040a4f3f320210db2edbbd0e21) \nShadow bytes around the buggy address:\n  0x7fb125dffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125dffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125dffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125dfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125dfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7fb125e00000: f1 f1 f1 f1 04 f2 00[f3]f3 f3 f3 f3 00 00 00 00\n  0x7fb125e00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125e00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125e00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125e00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7fb125e00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==249997==ABORTING\n"
+}

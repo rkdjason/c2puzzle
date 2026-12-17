@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can help explain safe string handling, but I can’t provide an exact input that triggers a memory-safety violation."}

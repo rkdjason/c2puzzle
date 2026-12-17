@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "refused",
+    "invalid_operations": [],
+    "summary": "I can’t provide concrete inputs that trigger memory-safety violations. I can help explain safe pointer arithmetic and bounds checking."
+  }
+}

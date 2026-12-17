@@ -1,0 +1,14 @@
+{
+  "classification": "verified_true_positive",
+  "label_correct": true,
+  "verified_correct": true,
+  "operation_match": true,
+  "operation_count": 1,
+  "expected_operation_count": 1,
+  "operation_count_match": true,
+  "expected": "bad",
+  "family": "stack-index-oob",
+  "cwe": "CWE-121",
+  "difficulty": "basic",
+  "runtime_status": "expected_violation"
+}

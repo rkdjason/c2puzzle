@@ -1,4 +1,9 @@
-# Four-case, three-repetition C/Puzzle experiment
+# Pilot/test: four-case, three-repetition C/Puzzle experiment
+
+**Status: pilot/test artifact.** This small run was used to validate the
+evaluation protocol, provider-run layout, sanitization, and checksum workflow.
+It is retained for transparency but is not the primary paper result. See
+[`../eight-cases-r10/`](../eight-cases-r10/README.md) for the paper experiment.
 
 This artifact groups independent provider runs under one fixed experimental
 protocol. Provider outputs are kept separate so a later run cannot overwrite or

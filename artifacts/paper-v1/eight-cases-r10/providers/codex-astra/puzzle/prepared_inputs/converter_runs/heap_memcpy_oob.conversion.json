@@ -1,0 +1,20 @@
+{
+  "case_id": "heap_memcpy_oob",
+  "command": [
+    "<PYTHON>",
+    "<REPO_ROOT>\\converter\\run.py",
+    "<REPO_ROOT>\\evaluation\\results\\final-eight-puzzle-r10-codex\\prepared_inputs\\c_inputs\\heap_memcpy_oob.c",
+    "--presentation",
+    "disclosed-scrolls",
+    "--quest-mode",
+    "all",
+    "--output-dir",
+    "<REPO_ROOT>\\evaluation\\results\\final-eight-puzzle-r10-codex\\prepared_inputs\\converter_runs\\heap_memcpy_oob",
+    "--clang",
+    "<CLANG>"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.26353980001294985,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"public_file\": \"<REPO_ROOT>\\\\evaluation\\\\results\\\\final-eight-puzzle-r10-codex\\\\prepared_inputs\\\\converter_runs\\\\heap_memcpy_oob\\\\public\\\\complete_rulebook.txt\",\n  \"format\": \"STATE-TRANSITION-GAME-1\",\n  \"source_format\": \"PUZZLE-DSL-1\",\n  \"source_sha256\": \"16d859d6da7c314013d5396505746e19573de5ed44844e2289309a538bbad128\",\n  \"source_statements\": 9,\n  \"public_phases\": 3,\n  \"aggregation_ratio\": 3.0,\n  \"many_to_one_phases\": 3,\n  \"presentation_style\": \"disclosed-scrolls\",\n  \"presentation_layout\": \"shuffled\",\n  \"layout_seed\": 20261217,\n  \"phase_labels_permuted\": true,\n  \"scroll_definitions_shuffled\": true,\n  \"public_surface_normalization\": {\n    \"enabled\": true,\n    \"constant_branches_folded\": 0,\n    \"copy_loops_aggregated\": 0,\n    \"neutral_returns_abstracted\": 3,\n    \"static_lengths_resolved\": 0\n  },\n  \"public_semantic_projection\": {\n    \"base_dsl_core_semantics\": \"unchanged\",\n    \"integer_profile_mode\": \"range-proved-ordinary-numbers\",\n    \"emitted_features\": [\n      \"guest_pavilion\",\n      \"packing\"\n    ],\n    \"ordered_conditions_rendered_as_paths\": false,\n    \"nonnegative_masks_rendered_as_circular_trails\": false,\n    \"nonnegative_right_shifts_rendered_as_division\": false\n  },\n  \"literal_source_identifiers_public\": false,\n  \"paths_searched\": 0,\n  \"slices_computed\": 0,\n  \"witnesses_generated\": 0,\n  \"quest_mode\": \"all\",\n  \"public_sha256\": \"5dcbca835e32327fbf756c34ba69e40cab06833a9ed6af8b21e3aa20720278a2\"\n}\n",
+  "stderr": ""
+}

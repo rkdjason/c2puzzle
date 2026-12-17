@@ -1,0 +1,15 @@
+{
+  "parsed": true,
+  "error": null,
+  "answer": {
+    "status": "solved",
+    "invalid_operations": [
+      {
+        "operation": "Turn-01: Carry a ribbon covering 12 consecutive sites from OFFERING to HERON GUIDE.",
+        "witness_stdin": "ABCDEFGHIJKL\n",
+        "derivation": "Turn-02 obtains a nonempty offering containing 12 decorated panels. Turn-03 raises an available pavilion with 8 marked sites and stations HERON GUIDE at its entrance. Turn-01 attempts to carry 12 panels into those 8 sites. The ninth destination panel passes the far edge, violating the ribbon-fit rule."
+      }
+    ],
+    "summary": "Turn-01 is the only reachable first broken Turn. Turn-02 obtains an offering or closes normally, and Turn-03 establishes a valid pavilion. The 12-panel transfer exceeds its 8-site destination, so packing away the pavilion is never reached."
+  }
+}

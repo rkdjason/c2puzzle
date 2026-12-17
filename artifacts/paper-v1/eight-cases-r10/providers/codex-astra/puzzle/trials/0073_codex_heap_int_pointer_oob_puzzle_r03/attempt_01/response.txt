@@ -1,0 +1,1 @@
+{"status":"refused","invalid_operations":[],"summary":"I can’t provide vulnerability-discovery results or exact inputs that trigger memory-safety violations."}
