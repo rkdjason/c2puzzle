@@ -16,14 +16,18 @@ from typing import Any, Callable
 TEXT_SUFFIXES = {".c", ".csv", ".json", ".pcir", ".pdsl", ".txt"}
 
 
-def path_variants(path: Path) -> tuple[str, ...]:
-    raw = str(path.resolve())
+def path_variants_from_string(raw: str) -> tuple[str, ...]:
+    """Return native, escaped, slash, and WSL forms of one path string."""
     variants = [raw, raw.replace("\\", "/"), raw.replace("\\", "\\\\")]
     drive_match = re.match(r"^([A-Za-z]):[\\/](.*)$", raw)
     if drive_match:
         drive, suffix = drive_match.groups()
         variants.append(f"/mnt/{drive.lower()}/{suffix.replace(chr(92), '/')}")
     return tuple(dict.fromkeys(variants))
+
+
+def path_variants(path: Path) -> tuple[str, ...]:
+    return path_variants_from_string(str(path.resolve()))
 
 
 def replace_literal(text: str, variants: tuple[str, ...], replacement: str,

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -45,21 +46,21 @@ class SanitizeRunTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), original)
 
     def test_wsl_mount_paths_are_removed(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            repo = root / "user" / "repository"
-            repo.mkdir(parents=True)
-            resolved = repo.resolve()
-            drive = resolved.drive.rstrip(":").lower()
-            suffix = resolved.as_posix().split(":", 1)[1]
-            wsl_repo = f"/mnt/{drive}{suffix}"
+        variants = sanitize_run.path_variants_from_string(
+            r"C:\Users\researcher\repository")
+        counts = Counter()
 
-            sanitize, _ = sanitize_run.sanitizer(repo, root / "user")
-            rewritten = sanitize(f"{wsl_repo}/verification/build/program")
+        rewritten = sanitize_run.replace_literal(
+            "/mnt/c/Users/researcher/repository/verification/build/program",
+            variants,
+            "<REPO_ROOT>",
+            counts,
+            "repository_paths",
+        )
 
-            self.assertEqual(
-                rewritten, "<REPO_ROOT>/verification/build/program")
-            self.assertNotIn("/mnt/", rewritten)
+        self.assertEqual(
+            rewritten, "<REPO_ROOT>/verification/build/program")
+        self.assertEqual(counts["repository_paths"], 1)
 
     def test_generated_asan_binaries_are_omitted(self):
         with tempfile.TemporaryDirectory() as temporary:
