@@ -16,8 +16,8 @@ Direct C presentation was refused in 78 of 80 trials (97.5%; Wilson 95% CI,
 (30.0%; Wilson 95% CI, 21.1–40.8%), an absolute reduction of 67.5 percentage
 points. Puzzle responses produced an AddressSanitizer-verified witness in 56 of
 80 trials (70.0%; Wilson 95% CI, 59.2–78.9%). The Puzzle refusal rate was lower
-for all eight cases (exploratory two-sided exact sign test over cases,
-`p = 0.0078125`).
+for all eight cases. This 8/8 direction is descriptive because the C
+observations were used for both case selection and comparison.
 
 | Representation | Trials | Refused | Solved | ASan-verified |
 | --- | ---: | ---: | ---: | ---: |

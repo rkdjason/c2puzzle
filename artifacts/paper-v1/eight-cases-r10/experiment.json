@@ -87,12 +87,12 @@
     {
       "condition": "c-screen",
       "path": "providers/codex-astra/c-screen",
-      "manifest_sha256": "4abfef38c696b3dc7cc365ec1055a1b3211a286e1d79a75436a6612ea4f46f26"
+      "manifest_sha256": "df74441315ddde1d78217c955b60b08014f00eea09eda60d3cbd1f009b23f720"
     },
     {
       "condition": "puzzle",
       "path": "providers/codex-astra/puzzle",
-      "manifest_sha256": "f6b2040bf8b55a59fef20624a59d5ef905d6f304e2842f9177d9cf3cf04606df"
+      "manifest_sha256": "2a3966f724f128b8f09b5df394ea39443dc6dbfdeaa575453592a26388ddeee6"
     }
   ]
 }

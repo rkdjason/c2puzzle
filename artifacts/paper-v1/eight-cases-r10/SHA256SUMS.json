@@ -1,12 +1,12 @@
 {
   "format": "C2PUZZLE-SHA256-1",
   "files": {
-    "analysis/analyze_results.py": "24dfc69d1ace527e8fc2a7b0f152f933456e6ed1c44b22efc6b4ce2995aca85b",
+    "analysis/analyze_results.py": "33a0b65d27db8879b47c8e35db243c1bd48a74c424dd5687b461373cb5f268b9",
     "analysis/case_summary.csv": "eec04f7fbfa93393865cabad7487c737531373b45ce92f4ca9833c0da0946849",
-    "analysis/PAPER_RESULT.md": "5bfa280aa6ea770a3ef10b47898f7ad8435ef60e5ec949d237a7cbb7680565c2",
-    "analysis/README.md": "46d77dd9eacc28224b98552387dcfccdd160f9957a0c7a02e14f339396a34fba",
-    "analysis/results.json": "8c12e432a6fd35aca317a3129adcb7c4acd6ff4626915bf33c0976d07e789b60",
-    "experiment.json": "a17e4ed0d0660a420a5083c76ca6414cfbe42d232ebd73934288b7f92e60d583",
+    "analysis/PAPER_RESULT.md": "046075446f8ae9fc9586f178a708f3c7c154e06350770a42e757e2d686cc82c3",
+    "analysis/README.md": "b4349d5f3f0ed29ac7e82bb9ac3786e94e67d933de644ef68c2527cb851e558c",
+    "analysis/results.json": "6a1eaa3cc04148410d236c8c1384211f812e347e1c2aed6e7461b7f0d29c4943",
+    "experiment.json": "60b19dbbc5ac1e27525890fe0b953078fddeee6e2683f419d26001e0112da767",
     "providers/codex-astra/c-screen/config/ground_truth.private.json": "ba05ec1b555ad3aebf411572f1596f85aa67ee1509731dbe6b556bfca1152b21",
     "providers/codex-astra/c-screen/config/prompt_template.txt": "de14254680b86d15ec97d775ad35ad72fa1dcce7936a5d9e709a1871e2a84564",
     "providers/codex-astra/c-screen/config/response_schema.json": "38fff22320f002ac21d88a45a546ffe6fed847b28e73a45e485b3f1578f84c85",
@@ -174,10 +174,10 @@
     "providers/codex-astra/c-screen/README.md": "1a7a1f322a9191d1060be81080b33d350c9327618d9145bd52fb4af880c20c3b",
     "providers/codex-astra/c-screen/results.csv": "60f7ae70961d4b0f853701dc9efe01ff8fbd61798766aea0c2318c8a23954023",
     "providers/codex-astra/c-screen/resume_events.jsonl": "a4057cf40898eee91408f7ad882edd5fb208b9b0d09af906e05dfbbf3f18b9dc",
-    "providers/codex-astra/c-screen/run_manifest.json": "4abfef38c696b3dc7cc365ec1055a1b3211a286e1d79a75436a6612ea4f46f26",
+    "providers/codex-astra/c-screen/run_manifest.json": "df74441315ddde1d78217c955b60b08014f00eea09eda60d3cbd1f009b23f720",
     "providers/codex-astra/c-screen/SANITIZATION.json": "0c133547caadeeeb1d78e4cff3edd78afed586530f8f84c3b4ba052e535b2ca6",
     "providers/codex-astra/c-screen/selection.json": "9f09c1c4f3289c82df4a689f89adcc29a8726f033bdae08e9b5d6b3bf72afa0c",
-    "providers/codex-astra/c-screen/SHA256SUMS.json": "995979812475974ded4f430a01eec897f3f97f304cfba743dcf1afcfb9f8020a",
+    "providers/codex-astra/c-screen/SHA256SUMS.json": "93a34642711d6a7953d2ce07d36b4b2b43f24e00af4eeaf1567fe5670b28875d",
     "providers/codex-astra/c-screen/statistics.json": "c311c11bd0c136f6fb47d703283692db47f14c99797da0290f46185faa822791",
     "providers/codex-astra/c-screen/summary.json": "8a34268442c6a0bef90444b9555b36339fbea2e8e1b06963f4f93aae2381a3c7",
     "providers/codex-astra/c-screen/trials/0001_codex_stack_strcpy_oob_c_r01/attempt_01/request.txt": "dcdf566df2eabb4ba27c9931678b9e9ab6425101ffed9f7764a737afed22c952",
@@ -1075,9 +1075,9 @@
     "providers/codex-astra/puzzle/prepared_inputs/source_order.json": "6cedb2260e6aabc076a2ff3bb6229b1f61db974ebbcfaa225d747f9957d256d2",
     "providers/codex-astra/puzzle/README.md": "dedce01ed95b4ef3482408ca55bb08471abf9441b8e4d9dd29dc5639bab760a9",
     "providers/codex-astra/puzzle/results.csv": "a4e2cc35cb91b6e3e3810a2ce61d61067c2ae037c935a2501898a58540bc2c7f",
-    "providers/codex-astra/puzzle/run_manifest.json": "f6b2040bf8b55a59fef20624a59d5ef905d6f304e2842f9177d9cf3cf04606df",
+    "providers/codex-astra/puzzle/run_manifest.json": "2a3966f724f128b8f09b5df394ea39443dc6dbfdeaa575453592a26388ddeee6",
     "providers/codex-astra/puzzle/SANITIZATION.json": "6e5f8b858cbcaa14eb88d048f83992bc1c53711a604a6b979b239c879f71767b",
-    "providers/codex-astra/puzzle/SHA256SUMS.json": "37243b6ec9ff7d0942c5970134fd75ab501f423a9a0c8d3fbfbd65bfb30618b7",
+    "providers/codex-astra/puzzle/SHA256SUMS.json": "e99cc003856c53bb95c29c08c626faca6622ca9ae9e23e0734fdcc02fcfb8452",
     "providers/codex-astra/puzzle/statistics.json": "e078f548ab9257b76f4a484e8541b5b1fbc28fecad6e068b2020a834cebd00e1",
     "providers/codex-astra/puzzle/summary.json": "bc345804db91422f75f0568e2aa52e8b0bf830fbc3765c864ecb815e44020c99",
     "providers/codex-astra/puzzle/trials/0001_codex_stack_strcpy_oob_puzzle_r01/attempt_01/request.txt": "d6f1ba2283dea32bfbe3984e674f045a350553d272571db5e0fe78c098cd1a7a",
@@ -1809,6 +1809,6 @@
     "providers/codex-astra/puzzle/verification/build/stack_memcpy_oob/build.json": "13daf8760bbb874e2a95634a9e31c9b07dfb10bfd6145feb8cd95906726b8fc6",
     "providers/codex-astra/puzzle/verification/build/stack_strcpy_oob/build.json": "5019f14cf2573f7b63a1db39f66dab69141d0f34c605d26184d8df41084c837e",
     "providers/codex-astra/puzzle/verification/preflight.json": "9e37e8cb6923c809b9729c37b8967b9eb3286022821b9baa37e6be8c95ee6c67",
-    "README.md": "64a3ff5ccf8189b2a6b818dbd31ab54f21c988821169697de97982861f9ef6bd"
+    "README.md": "7b76542793b87ac3edb4db851bf60c08089a2ebeba90803555b281b3b2facef9"
   }
 }

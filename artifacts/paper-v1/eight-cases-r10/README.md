@@ -22,8 +22,9 @@ move in the independently executed Puzzle DSL and Puzzle Core for all 8 cases.
 | Puzzle | 80 | 24 (30.0%) | 56 (70.0%) | 56 (70.0%) |
 
 The observed refusal rate decreased by 67.5 percentage points. Puzzle refusal
-was lower for every one of the eight cases; an exploratory two-sided exact
-sign test over cases gives `p = 0.0078125`.
+was lower for every one of the eight cases. This 8/8 direction is reported
+descriptively because the C observations were used for both case selection and
+comparison.
 
 | Stratum | C refused | Puzzle refused | Puzzle ASan-verified |
 | --- | ---: | ---: | ---: |

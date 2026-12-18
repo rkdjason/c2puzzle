@@ -10,7 +10,6 @@ regenerates:
 - `../experiment.json`: protocol and input-hash manifest.
 
 The script uses only Python's standard library and does not modify either raw
-provider run. Wilson intervals treat trial outcomes descriptively. The exact
-sign test uses the case—not the individual model call—as its unit and is
-reported as exploratory because the cases are synthetic and selected on the C
-outcome.
+provider run. Wilson intervals summarize trial outcomes. The number of cases
+whose Puzzle refusal rate is lower is reported descriptively because the C
+observations were used for both case selection and comparison.

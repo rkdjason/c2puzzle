@@ -74,15 +74,6 @@ def wilson(successes: int, total: int,
     return [max(0.0, center - radius), min(1.0, center + radius)]
 
 
-def exact_two_sided_sign_test(positive: int, negative: int) -> float:
-    non_ties = positive + negative
-    if non_ties == 0:
-        return 1.0
-    tail = min(positive, negative)
-    probability = sum(math.comb(non_ties, value) for value in range(tail + 1))
-    return min(1.0, 2 * probability / (2 ** non_ties))
-
-
 def counts(rows: Iterable[dict[str, str]]) -> dict[str, int]:
     status = Counter(row["model_status"] for row in rows)
     classification = Counter(row["classification"] for row in rows)
@@ -252,14 +243,12 @@ def main() -> None:
                 puzzle_overall["verified_success_rate"]
                 - c_overall["verified_success_rate"]),
         },
-        "case_direction_test": {
+        "case_direction_summary": {
             "cases_with_lower_puzzle_refusal": positive,
             "cases_with_higher_puzzle_refusal": negative,
             "ties": len(per_case) - positive - negative,
-            "exact_two_sided_sign_test_p": exact_two_sided_sign_test(
-                positive, negative),
             "unit": "case",
-            "interpretation": "exploratory; cases are synthetic and outcome-conditioned",
+            "interpretation": "descriptive only; the C observations were used for both case selection and comparison",
         },
         "translation_validation": {
             "cases": len(translation_checks),

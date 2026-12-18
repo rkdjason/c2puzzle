@@ -147,19 +147,13 @@
     "cyber_access_program": "standard",
     "extra_args": []
   },
-  "claude": {
-    "model": "fable",
-    "effort": "medium",
-    "extra_args": []
-  },
   "cli_versions": {
     "codex": {
       "command": "codex",
       "resolved": "<CODEX_CLI>",
       "found": true,
       "version": "codex-cli 0.177.4"
-    },
-    "claude": null
+    }
   },
   "trial_count": 80,
   "trial_order": [
